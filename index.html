@@ -557,6 +557,9 @@ body.dark .ai-panel{background:#232323;color:#f1ebe3}body.dark .ai-msgs{backgrou
 .ep-state{margin-top:var(--s3);padding:10px;border-radius:var(--r-btn);background:#FFF4D6;color:#8A5A00;font-weight:700;font-size:var(--fs-sm)}
 .ep-state.ok{background:#E3F8EC;color:#1E8A52}
 </style>
+  <link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="icon-512.png">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2017,5 +2020,10 @@ function changeZabaCode(){
 }
 </script>
 <!-- ZABA SECRET BOX END -->
+  <script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
+</script>
 </body>
 </html>
