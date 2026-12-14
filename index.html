@@ -1918,16 +1918,20 @@ renderCats(); renderMenu(); renderCart(); setType('table'); applyTheme('purple')
 
 </script>
   <script>
-// Hide Netlify black badge
-setInterval(() => {
-  document.querySelectorAll('*').forEach(el => {
-    if (el.children.length === 0 && el.textContent.trim() === 'Powered by Netlify') {
-      let p = el.parentElement;
-      if (p) p.style.display = 'none';
+// Hide Netlify black badge - strong version
+function hideBadge(){
+  document.querySelectorAll('div, span, a, button').forEach(el => {
+    const t = (el.innerText || '').replace(/\s+/g,' ').trim();
+    if (t === 'Powered by Netlify' || t === 'Powered by Netlify →') {
+      let p = el;
+      for (let i = 0; i < 4 && p.parentElement; i++) p = p.parentElement;
+      p.style.display = 'none';
       el.style.display = 'none';
     }
   });
-}, 1000);
+}
+setInterval(hideBadge, 500);
+hideBadge();
 </script>
 </body>
 </html>
