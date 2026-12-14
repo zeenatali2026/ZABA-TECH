@@ -609,7 +609,7 @@ body.dark .ai-panel{background:#232323;color:#f1ebe3}body.dark .ai-msgs{backgrou
         <input id="shopInput" class="inp big" placeholder="SHOP CODE" maxlength="20" autocapitalize="characters" autocomplete="off" spellcheck="false">
       </div>
       <div class="login-err" id="loginErr"></div>
-      <button class="btn-send" id="loginBtn" type="submit"><svg class="ico"><use href="#i-send"/></svg><span>Open shop</span></button>
+      <button class="btn-send" id="loginBtn" type="submit"><svg class="ico"><use href="#i-send"/></svg><span>Open shop</span></button><div id="zabaSecretBtn" style="text-align:center; font-size:9px; color:#aaa; margin-top:6px;">zaba-tech</div>
     </form>
     <div class="mini" id="modeLogin" style="margin-top:16px;text-align:center"></div>
     <div class="powered">Powered by <b>ZABA tech</b></div>
@@ -1945,5 +1945,77 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
+  <!-- ZABA SECRET BOX START -->
+<div id="zabaCodeBox" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:9999; align-items:center; justify-content:center;">
+  <div style="background:#fff; width:90%; max-width:320px; padding:20px; border-radius:15px; text-align:center;">
+    <h3 style="margin:0; font-size:16px;">Security</h3>
+    <p id="zabaStepText" style="color:#666; font-size:13px;">Step 1 / 10</p>
+    <input id="zabaCodeInput" type="password" placeholder="Code" style="width:100%; padding:12px; border:1px solid #ddd; border-radius:10px; text-align:center; font-size:18px; outline:none;">
+    <button onclick="checkZabaCode()" style="width:100%; margin-top:12px; padding:12px; background:#000; color:#fff; border:none; border-radius:10px;">Next</button>
+    <button onclick="closeZabaCode()" style="width:100%; margin-top:8px; padding:10px; background:#eee; border:none; border-radius:10px;">Cancel</button>
+    <p id="zabaError" style="color:red; font-size:13px; display:none;">Wrong! Phir se 0 se</p>
+  </div>
+</div>
+<div id="zabaOwnerPage" style="display:none; position:fixed; inset:0; background:#fff; z-index:10000; overflow:auto; padding:20px;">
+  <h2>Owner Page</h2>
+  <p>Welcome Boss!</p>
+  <hr>
+  <h3>Change Secret Code</h3>
+  <input id="zabaNewCode" type="password" placeholder="New Code" style="width:100%; padding:12px; border:1px solid #ddd; border-radius:10px;">
+  <button onclick="changeZabaCode()" style="width:100%; margin-top:10px; padding:12px; background:green; color:#fff; border:none; border-radius:10px;">Code Change Karo</button>
+  <p id="zabaChangeMsg" style="color:green; display:none;">Code Change Ho Gaya!</p>
+  <hr>
+  <button onclick="closeOwnerPage()" style="width:100%; padding:12px; background:#000; color:#fff; border:none; border-radius:10px;">Band Karo</button>
+</div>
+<script>
+let zabaTapCount = 0;
+let zabaLastTap = 0;
+let zabaCodeCount = 0;
+let zabaOwnerCode = localStorage.getItem('zabaOwnerCode') || '786786';
+document.getElementById('zabaSecretBtn').onclick = function(){
+  let now = Date.now();
+  if(now - zabaLastTap > 3000){ zabaTapCount = 0; }
+  zabaLastTap = now;
+  zabaTapCount++;
+  if(zabaTapCount >= 10){
+    zabaTapCount = 0;
+    zabaCodeCount = 0;
+    document.getElementById('zabaStepText').innerText = 'Step 1 / 10';
+    document.getElementById('zabaCodeInput').value = '';
+    document.getElementById('zabaError').style.display = 'none';
+    document.getElementById('zabaCodeBox').style.display = 'flex';
+  }
+};
+function closeZabaCode(){ document.getElementById('zabaCodeBox').style.display = 'none'; zabaCodeCount = 0; }
+function checkZabaCode(){
+  let entered = document.getElementById('zabaCodeInput').value;
+  if(entered === zabaOwnerCode){
+    zabaCodeCount++;
+    if(zabaCodeCount >= 10){
+      document.getElementById('zabaCodeBox').style.display = 'none';
+      document.getElementById('zabaOwnerPage').style.display = 'block';
+      zabaCodeCount = 0;
+    } else {
+      document.getElementById('zabaStepText').innerText = 'Step ' + (zabaCodeCount+1) + ' / 10';
+      document.getElementById('zabaCodeInput').value = '';
+    }
+  } else {
+    zabaCodeCount = 0;
+    document.getElementById('zabaStepText').innerText = 'Step 1 / 10';
+    document.getElementById('zabaCodeInput').value = '';
+    document.getElementById('zabaError').style.display = 'block';
+  }
+}
+function closeOwnerPage(){ document.getElementById('zabaOwnerPage').style.display = 'none'; }
+function changeZabaCode(){
+  let newCode = document.getElementById('zabaNewCode').value;
+  if(newCode.length < 4){ alert('Code kam se kam 4 ka rakho'); return; }
+  zabaOwnerCode = newCode;
+  localStorage.setItem('zabaOwnerCode', newCode);
+  document.getElementById('zabaNewCode').value = '';
+  document.getElementById('zabaChangeMsg').style.display = 'block';
+}
+</script>
+<!-- ZABA SECRET BOX END -->
 </body>
 </html>
