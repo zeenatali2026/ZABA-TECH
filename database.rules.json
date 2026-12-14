@@ -1,0 +1,57 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "owners": {
+      "$uid": {
+        ".write": "auth != null && auth.token.email === 'master@zabatech.app'"
+      }
+    },
+    "shops": {
+      "$code": {
+        ".read": "auth != null && (root.child('owners').child(auth.uid).val() === $code || auth.token.email === 'master@zabatech.app')",
+        ".write": "auth != null && (root.child('owners').child(auth.uid).val() === $code || auth.token.email === 'master@zabatech.app')",
+        "orders": { ".indexOn": "createdAt" }
+      }
+    },
+    "masterbox": {
+      "$k": {
+        ".read": "auth != null && $k === 'da1e6d406450e76ebdcf84638ef6dbb1' && auth.token.email === 'master@zabatech.app'",
+        "shops": {
+          "$code": {
+            ".write": "auth != null && $k === 'da1e6d406450e76ebdcf84638ef6dbb1' && (root.child('owners').child(auth.uid).val() === $code || auth.token.email === 'master@zabatech.app')"
+          }
+        }
+      }
+    },
+    "pubmap": {
+      "$pid": {
+        ".write": "auth != null && (auth.token.email === 'master@zabatech.app' || (!data.exists() && newData.val() === root.child('owners').child(auth.uid).val()))"
+      }
+    },
+    "public": {
+      "$pid": {
+        ".read": true,
+        ".write": "auth != null && root.child('pubmap').child($pid).exists() && (root.child('owners').child(auth.uid).val() === root.child('pubmap').child($pid).val() || auth.token.email === 'master@zabatech.app')"
+      }
+    },
+    "inbox": {
+      "$pid": {
+        ".read": "auth != null && root.child('pubmap').child($pid).exists() && root.child('owners').child(auth.uid).val() === root.child('pubmap').child($pid).val()",
+        "$oid": {
+          ".read": "auth != null && data.child('uid').val() === auth.uid",
+          ".write": "auth != null && ((root.child('pubmap').child($pid).exists() && root.child('owners').child(auth.uid).val() === root.child('pubmap').child($pid).val()) || (!data.exists() && newData.child('uid').val() === auth.uid && root.child('public').child($pid).child('open').val() === true && newData.child('payStatus').val() === 'unpaid' && !newData.child('imported').exists() && !newData.child('rejected').exists() && !newData.child('paidAt').exists() && !newData.child('shopTotal').exists()))",
+          ".validate": "newData.child('uid').exists() && newData.child('name').exists() && newData.child('phone').exists() && newData.child('items').exists() && newData.child('total').exists() && newData.child('pay').exists() && newData.child('payStatus').exists() && newData.child('createdAt').exists() && newData.numChildren() <= 16",
+          "name": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40" },
+          "phone": { ".validate": "newData.isString() && newData.val().length > 5 && newData.val().length <= 20" },
+          "table": { ".validate": "newData.isString() && newData.val().length <= 3" },
+          "type": { ".validate": "newData.val() === 'takeaway' || newData.val() === 'table'" },
+          "items": { ".validate": "newData.numChildren() > 0 && newData.numChildren() <= 40" },
+          "total": { ".validate": "newData.val() > 0 && newData.val() <= 1000000" },
+          "pay": { ".validate": "newData.val() === 'cash' || newData.val() === 'easypaisa'" },
+          "payStatus": { ".validate": "newData.val() === 'unpaid' || newData.val() === 'paid'" }
+        }
+      }
+    }
+  }
+}

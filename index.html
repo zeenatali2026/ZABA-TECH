@@ -1,0 +1,1921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7C3AED">
+<title>ZABA tech</title>
+<style>
+
+:root{
+  /* Brand */
+  --red:#E63946; --red-dark:#C42D39; --orange:#F77F00; --cream:#F6F1FF; --cream-2:#F6EAD6;
+  --charcoal:#1A1A1A; --charcoal-2:#242424; --charcoal-3:#2E2E2E;
+  --ink:#2A2118; --ink-soft:#7A6C5C; --line:#EADCC4; --white:#fff;
+  /* Status */
+  --green:#2FB36D; --amber:#F2B01E; --urgent:#FF3B4A;
+  /* Spacing scale */
+  --s1:4px; --s2:8px; --s3:16px; --s4:24px; --s5:32px; --s6:48px;
+  /* Radius */
+  --r-btn:8px; --r-card:12px; --r-lg:16px; --r-pill:999px;
+  /* Type scale */
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --fs-xs:12px; --fs-sm:14px; --fs-md:16px; --fs-lg:20px; --fs-xl:28px; --fs-2xl:36px;
+  /* Shadows */
+  --sh-1:0 1px 2px rgba(60,35,10,.06),0 2px 6px rgba(60,35,10,.06);
+  --sh-2:0 2px 4px rgba(60,35,10,.08),0 8px 20px rgba(60,35,10,.10);
+  --sh-3:0 4px 8px rgba(60,35,10,.10),0 16px 36px rgba(60,35,10,.16);
+  --ease:cubic-bezier(.4,.0,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--font);font-size:var(--fs-md);color:var(--ink);background:var(--cream);
+  transition:background .4s var(--ease),color .4s var(--ease);-webkit-font-smoothing:antialiased}
+body.dark{background:var(--charcoal);color:#F3EEE6}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+svg{display:block}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== Header ===== */
+.app-header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:var(--s4);flex-wrap:wrap;
+  padding:var(--s3) var(--s4);background:linear-gradient(135deg,var(--red),var(--orange));color:#fff;box-shadow:var(--sh-2)}
+.brand{display:flex;align-items:center;gap:var(--s2)}
+.brand-logo{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.2);display:grid;place-items:center;backdrop-filter:blur(4px)}
+.brand-logo svg{width:26px;height:26px}
+.brand h1{font-size:var(--fs-lg);font-weight:800;letter-spacing:-.3px;line-height:1.1}
+.brand small{font-size:var(--fs-xs);opacity:.85;font-weight:500;letter-spacing:.5px;text-transform:uppercase}
+.tabs{position:relative;display:flex;gap:var(--s1);padding:var(--s1);background:rgba(0,0,0,.18);border-radius:var(--r-pill);margin-left:auto}
+.tab{position:relative;z-index:1;display:flex;align-items:center;gap:var(--s2);padding:10px 18px;border-radius:var(--r-pill);
+  font-weight:700;font-size:var(--fs-sm);color:rgba(255,255,255,.85);transition:color .25s,transform .15s}
+.tab:hover{color:#fff}.tab:active{transform:scale(.96)}
+.tab.active{color:var(--red-dark)}
+.tab .count{min-width:20px;height:20px;padding:0 6px;border-radius:var(--r-pill);background:var(--charcoal);color:#fff;font-size:11px;display:none;place-items:center}
+.tab .count.show{display:grid}
+.tab-ind{position:absolute;top:var(--s1);bottom:var(--s1);left:0;width:0;background:#fff;border-radius:var(--r-pill);
+  box-shadow:var(--sh-1);transition:transform .35s var(--ease),width .35s var(--ease)}
+
+/* ===== Views ===== */
+.view{display:none;padding:var(--s4);max-width:1500px;margin:0 auto}
+.view.active{display:block;animation:viewIn .4s var(--ease)}
+@keyframes viewIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.view-head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s3);flex-wrap:wrap;margin-bottom:var(--s4)}
+.view-head h2{font-size:var(--fs-xl);font-weight:800;letter-spacing:-.5px}
+.view-head p{color:var(--ink-soft);font-size:var(--fs-sm);margin-top:var(--s1)}
+.dark .view-head p{color:#9a9186}
+
+/* Demo badge */
+.demo-badge{display:inline-flex;align-items:center;gap:var(--s2);padding:var(--s2) var(--s3);border-radius:var(--r-card);
+  background:var(--soft1);border:1px dashed var(--orange);color:var(--red-dark);font-size:var(--fs-xs);line-height:1.4;max-width:560px}
+.demo-badge b{background:var(--orange);color:#fff;padding:2px 8px;border-radius:var(--r-pill);letter-spacing:.6px;font-size:10px;text-transform:uppercase;white-space:nowrap}
+.dark .demo-badge{background:rgba(var(--rgb2),.14);color:#FFC47A}
+
+/* ===== Cashier ===== */
+.cashier{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:var(--s4);align-items:start}
+.cat-tabs{display:flex;gap:var(--s2);overflow-x:auto;padding:var(--s1) var(--s1) var(--s3);margin:0 calc(-1*var(--s1))}
+.cat-btn{display:flex;align-items:center;gap:var(--s2);padding:10px 18px;border-radius:var(--r-pill);background:var(--white);
+  border:1.5px solid var(--line);font-weight:700;font-size:var(--fs-sm);white-space:nowrap;box-shadow:var(--sh-1);transition:all .2s var(--ease)}
+.cat-btn:hover{transform:translateY(-2px);box-shadow:var(--sh-2);border-color:var(--orange)}
+.cat-btn:active{transform:scale(.96)}
+.cat-btn.active{background:linear-gradient(135deg,var(--red),var(--orange));color:#fff;border-color:transparent}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:var(--s3)}
+.menu-card{position:relative;text-align:left;display:flex;flex-direction:column;gap:var(--s2);padding:var(--s3);background:var(--white);
+  border-radius:var(--r-card);border:1.5px solid transparent;box-shadow:var(--sh-1);transition:transform .2s var(--ease),box-shadow .2s var(--ease),border-color .2s;
+  animation:cardIn .4s var(--ease) backwards;min-height:150px}
+.menu-card:hover{transform:translateY(-4px);box-shadow:var(--sh-3);border-color:var(--orange)}
+.menu-card:active{transform:translateY(-1px) scale(.98)}
+.menu-card .m-ico{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--soft1),var(--soft2));color:var(--red);display:grid;place-items:center}
+.menu-card .m-ico svg{width:26px;height:26px}
+.menu-card h3{font-size:var(--fs-md);font-weight:700;line-height:1.25}
+.menu-card .m-note{font-size:var(--fs-xs);color:var(--ink-soft)}
+.menu-card .m-price{margin-top:auto;font-weight:800;font-size:var(--fs-lg);color:var(--red)}
+.menu-card .m-qty{position:absolute;top:var(--s3);right:var(--s3);min-width:28px;height:28px;padding:0 8px;border-radius:var(--r-pill);background:var(--charcoal);color:#fff;
+  font-weight:800;font-size:var(--fs-sm);display:none;place-items:center}
+.menu-card .m-qty.show{display:grid;animation:pop .3s var(--ease)}
+.menu-card .m-add{position:absolute;bottom:var(--s3);right:var(--s3);width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;
+  transition:transform .2s,background .2s}
+.menu-card:hover .m-add{transform:rotate(90deg) scale(1.1);background:var(--orange)}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.5)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+
+.summary{position:sticky;top:96px;background:var(--white);border-radius:var(--r-lg);box-shadow:var(--sh-2);overflow:hidden;display:flex;flex-direction:column;max-height:calc(100vh - 120px)}
+.summary-top{padding:var(--s4) var(--s4) var(--s3);background:linear-gradient(180deg,var(--cream-2),var(--white))}
+.summary-top h3{font-size:var(--fs-lg);font-weight:800;display:flex;align-items:center;gap:var(--s2);margin-bottom:var(--s3)}
+.seg{display:grid;grid-template-columns:1fr 1fr;position:relative;padding:var(--s1);background:var(--cream-2);border-radius:var(--r-card)}
+.seg button{position:relative;z-index:1;padding:10px;font-weight:700;font-size:var(--fs-sm);color:var(--ink-soft);border-radius:var(--r-btn);transition:color .25s}
+.seg button.active{color:var(--red-dark)}
+.seg .seg-ind{position:absolute;top:var(--s1);bottom:var(--s1);left:var(--s1);width:calc(50% - var(--s1));background:#fff;border-radius:var(--r-btn);box-shadow:var(--sh-1);transition:transform .3s var(--ease)}
+.seg.right .seg-ind{transform:translateX(100%)}
+.table-field{margin-top:var(--s3);overflow:hidden;max-height:90px;transition:max-height .3s var(--ease),opacity .3s,margin .3s}
+.table-field.hide{max-height:0;opacity:0;margin-top:0}
+.table-field label{display:block;font-size:var(--fs-xs);font-weight:700;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.6px;margin-bottom:var(--s1)}
+.table-field input{width:100%;padding:12px var(--s3);border-radius:var(--r-btn);border:1.5px solid var(--line);background:var(--cream);font-size:var(--fs-md);font-weight:700;font-family:inherit;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.table-field input:focus{outline:0;border-color:var(--orange);box-shadow:0 0 0 4px rgba(var(--rgb2),.2)}
+.table-field input.err{border-color:var(--urgent);animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.order-list{flex:1;overflow-y:auto;padding:var(--s2) var(--s4);min-height:120px}
+.order-empty{text-align:center;color:var(--ink-soft);padding:var(--s5) var(--s3);font-size:var(--fs-sm)}
+.order-empty svg{margin:0 auto var(--s2);width:44px;height:44px;opacity:.4}
+.o-row{display:grid;grid-template-columns:1fr auto;gap:var(--s1) var(--s3);padding:var(--s3) 0;border-bottom:1px dashed var(--line);animation:rowIn .3s var(--ease)}
+@keyframes rowIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+.o-row:last-child{border:0}
+.o-name{font-weight:700;font-size:var(--fs-sm)}
+.o-sub{font-weight:800;text-align:right;font-size:var(--fs-sm)}
+.o-unit{font-size:var(--fs-xs);color:var(--ink-soft)}
+.qty{display:inline-flex;align-items:center;gap:var(--s2);justify-self:end}
+.qty button{width:28px;height:28px;border-radius:8px;background:var(--cream-2);display:grid;place-items:center;transition:all .15s}
+.qty button:hover{background:var(--orange);color:#fff}.qty button:active{transform:scale(.88)}
+.qty span{min-width:20px;text-align:center;font-weight:800;font-size:var(--fs-sm)}
+.summary-bottom{padding:var(--s3) var(--s4) var(--s4);border-top:1px solid var(--line);background:var(--white)}
+.total-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:var(--s3)}
+.total-row span{color:var(--ink-soft);font-weight:600}
+.total-row strong{font-size:var(--fs-xl);font-weight:800;letter-spacing:-.5px}
+.btn-send{width:100%;display:flex;align-items:center;justify-content:center;gap:var(--s2);padding:16px;border-radius:var(--r-card);font-size:var(--fs-md);font-weight:800;color:#fff;
+  background:linear-gradient(135deg,var(--red),var(--orange));box-shadow:0 6px 16px rgba(var(--rgb),.35);transition:transform .15s,box-shadow .2s,filter .2s}
+.btn-send:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(var(--rgb),.45);filter:brightness(1.05)}
+.btn-send:active{transform:translateY(1px) scale(.98);box-shadow:0 2px 6px rgba(var(--rgb),.3)}
+.btn-send:disabled{filter:grayscale(.7);opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-clear{width:100%;margin-top:var(--s2);padding:10px;border-radius:var(--r-btn);font-weight:700;font-size:var(--fs-sm);color:var(--ink-soft);transition:all .2s}
+.btn-clear:hover{background:var(--cream-2);color:var(--red)}
+
+/* ===== Kitchen ===== */
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);align-items:start}
+.col{background:var(--charcoal-2);border-radius:var(--r-lg);padding:var(--s3);min-height:420px;border:1px solid #333}
+.col-head{display:flex;align-items:center;justify-content:space-between;padding:var(--s1) var(--s2) var(--s3);border-bottom:2px solid;margin-bottom:var(--s3)}
+.col[data-s=pending] .col-head{border-color:var(--red)}
+.col[data-s=preparing] .col-head{border-color:var(--amber)}
+.col[data-s=ready] .col-head{border-color:var(--green)}
+.col-head h3{font-size:var(--fs-lg);font-weight:800;display:flex;align-items:center;gap:var(--s2)}
+.dot{width:10px;height:10px;border-radius:50%}
+.col[data-s=pending] .dot{background:var(--red)}.col[data-s=preparing] .dot{background:var(--amber)}.col[data-s=ready] .dot{background:var(--green)}
+.col-count{min-width:30px;height:30px;border-radius:var(--r-pill);background:var(--charcoal-3);display:grid;place-items:center;font-weight:800;font-size:var(--fs-sm)}
+.col-body{display:flex;flex-direction:column;gap:var(--s3)}
+.col-none{text-align:center;color:#6d665d;font-size:var(--fs-sm);padding:var(--s5) 0;border:1.5px dashed #3a3a3a;border-radius:var(--r-card)}
+.k-card{background:var(--charcoal-3);border-radius:var(--r-card);padding:var(--s3);border:2px solid #3b3b3b;border-left-width:6px;box-shadow:0 4px 14px rgba(0,0,0,.35);
+  transition:transform .2s var(--ease),box-shadow .2s,border-color .3s,opacity .25s}
+.k-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.k-card.enter{animation:kIn .45s var(--ease)}
+@keyframes kIn{from{opacity:0;transform:translateX(-26px) scale(.96)}to{opacity:1;transform:none}}
+.k-card.leaving{opacity:0;transform:translateX(34px) scale(.95);pointer-events:none}
+.k-card.fade-out{opacity:0;transform:scale(.9) translateY(-10px);pointer-events:none}
+.k-card[data-s=pending]{border-left-color:var(--red)}
+.k-card[data-s=preparing]{border-left-color:var(--amber)}
+.k-card[data-s=ready]{border-left-color:var(--green)}
+.k-card.urgent{border-color:var(--urgent);animation:pulse 1.1s infinite}
+.k-card.urgent.enter{animation:kIn .45s var(--ease),pulse 1.1s .45s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,59,74,.55),0 4px 14px rgba(0,0,0,.35)}50%{box-shadow:0 0 0 9px rgba(255,59,74,0),0 4px 14px rgba(0,0,0,.35)}}
+.k-top{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);margin-bottom:var(--s3)}
+.k-num{font-size:var(--fs-xs);color:#9a9186;font-weight:700;letter-spacing:.6px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:var(--r-pill);font-weight:800;font-size:var(--fs-sm)}
+.badge.table{background:rgba(var(--rgb2),.2);color:#FFAE5C}
+.badge.take{background:rgba(120,170,255,.18);color:#9DC0FF}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:var(--fs-lg);display:flex;align-items:center;gap:6px}
+.k-card.urgent .timer{color:var(--urgent)}
+.k-items{list-style:none;display:flex;flex-direction:column;gap:var(--s2);margin-bottom:var(--s3)}
+.k-items li{display:flex;gap:var(--s2);font-size:var(--fs-md);font-weight:600}
+.k-items b{color:var(--orange);min-width:30px}
+.k-btn{width:100%;padding:13px;border-radius:var(--r-btn);font-weight:800;font-size:var(--fs-sm);color:#fff;transition:transform .15s,filter .2s,box-shadow .2s}
+.k-btn:hover{filter:brightness(1.12);transform:translateY(-1px)}.k-btn:active{transform:scale(.97)}
+.k-btn.to-prep{background:var(--red)}.k-btn.to-ready{background:#D99A00}.k-btn.to-serve{background:var(--green)}
+.k-empty{text-align:center;padding:var(--s6) var(--s3);color:#9a9186;animation:viewIn .5s}
+.k-empty svg{width:140px;height:140px;margin:0 auto var(--s3)}
+.k-empty h3{font-size:var(--fs-lg);color:#F3EEE6;margin-bottom:var(--s1)}
+
+/* ===== Dashboard ===== */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--s3);margin-bottom:var(--s4)}
+.stat{display:flex;align-items:center;gap:var(--s3);padding:var(--s4);background:var(--white);border-radius:var(--r-lg);box-shadow:var(--sh-1);transition:transform .2s var(--ease),box-shadow .2s;animation:cardIn .5s var(--ease) backwards}
+.stat:nth-child(2){animation-delay:.08s}.stat:nth-child(3){animation-delay:.16s}
+.stat:hover{transform:translateY(-4px);box-shadow:var(--sh-3)}
+.stat-ico{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#fff;flex:none}
+.stat-ico svg{width:28px;height:28px}
+.stat:nth-child(1) .stat-ico{background:linear-gradient(135deg,var(--red),#FF6B6B)}
+.stat:nth-child(2) .stat-ico{background:linear-gradient(135deg,var(--orange),#FFB347)}
+.stat:nth-child(3) .stat-ico{background:linear-gradient(135deg,#8E44AD,#C06BD6)}
+.stat small{display:block;color:var(--ink-soft);font-weight:700;font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.7px}
+.stat strong{display:block;font-size:var(--fs-2xl);font-weight:800;letter-spacing:-1px;line-height:1.15}
+.stat em{font-style:normal;font-size:var(--fs-xs);color:var(--ink-soft)}
+.panel{background:var(--white);border-radius:var(--r-lg);box-shadow:var(--sh-1);padding:var(--s4)}
+.panel svg.chart{width:100%;height:auto;overflow:visible}
+.bar{transform-box:fill-box;transform-origin:bottom;animation:grow .7s var(--ease) backwards}
+@keyframes grow{from{transform:scaleY(0)}}
+.empty-dash{text-align:center;padding:var(--s6) var(--s3);color:var(--ink-soft)}
+.empty-dash svg{width:130px;height:130px;margin:0 auto var(--s3)}
+.empty-dash h3{font-size:var(--fs-lg);color:var(--ink);margin-bottom:var(--s1)}
+.btn-ghost{margin-top:var(--s3);padding:10px 18px;border-radius:var(--r-btn);border:1.5px solid var(--orange);color:var(--orange);font-weight:700;font-size:var(--fs-sm);transition:all .2s}
+.btn-ghost:hover{background:var(--orange);color:#fff;transform:translateY(-1px)}.btn-ghost:active{transform:scale(.96)}
+
+/* ===== Toasts ===== */
+.toasts{position:fixed;bottom:var(--s4);left:50%;transform:translateX(-50%);z-index:100;display:flex;flex-direction:column;gap:var(--s2);align-items:center;pointer-events:none}
+.toast{display:flex;align-items:center;gap:var(--s2);padding:14px 22px;border-radius:var(--r-card);background:var(--charcoal);color:#fff;font-weight:700;font-size:var(--fs-sm);
+  box-shadow:var(--sh-3);border-left:5px solid var(--green);animation:toastIn .35s var(--ease) forwards}
+.toast.error{border-left-color:var(--urgent)}
+.toast.out{animation:toastOut .35s var(--ease) forwards}
+@keyframes toastIn{from{opacity:0;transform:translateY(24px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(-12px) scale(.95)}}
+
+/* ===== Responsive ===== */
+@media (max-width:1000px){
+  .cashier{grid-template-columns:minmax(0,1fr)}
+  .summary{position:static;max-height:none}
+  .app-header{padding:var(--s3)}
+  .view{padding:var(--s3)}
+}
+@media (max-width:820px){
+  .board{grid-template-columns:1fr}
+  .tabs{margin-left:0;width:100%;justify-content:space-between}
+  .tab{flex:1;justify-content:center;padding:10px 8px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+[hidden]{display:none!important}
+/* ===== Header extras ===== */
+.shop-chip{display:flex;align-items:center;gap:var(--s2);padding:var(--s1) var(--s1) var(--s1) var(--s3);background:rgba(0,0,0,.18);border-radius:var(--r-pill);font-size:var(--fs-xs);font-weight:800;letter-spacing:.6px}
+.shop-chip button{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);transition:all .2s}
+.shop-chip button:hover{background:#fff;color:var(--red-dark);transform:scale(1.06)}.shop-chip button:active{transform:scale(.92)}
+.brand h1{max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ===== Login ===== */
+.login{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:var(--s4);overflow:auto;
+  background:radial-gradient(900px 500px at 8% -5%,rgba(var(--rgb2),.30),transparent 60%),radial-gradient(800px 500px at 100% 105%,rgba(var(--rgb),.26),transparent 60%),var(--cream);
+  transition:opacity .45s var(--ease),visibility .45s}
+.login.hide{opacity:0;visibility:hidden;pointer-events:none}
+.login-card{width:100%;max-width:440px;background:var(--white);border-radius:var(--r-lg);box-shadow:var(--sh-3);padding:var(--s5) var(--s4);text-align:center;animation:cardIn .5s var(--ease)}
+.login-logo{width:72px;height:72px;margin:0 auto var(--s3);border-radius:20px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--red),var(--orange));box-shadow:0 10px 24px rgba(var(--rgb),.35)}
+.login-logo svg{width:38px;height:38px}
+.login-card h1{font-size:var(--fs-xl);font-weight:800;letter-spacing:-.5px}
+.login-card>p{color:var(--ink-soft);font-size:var(--fs-sm);margin:var(--s2) 0 var(--s4)}
+.field{text-align:left;margin-bottom:var(--s3)}
+.field label{display:block;font-size:var(--fs-xs);font-weight:700;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.6px;margin-bottom:var(--s1)}
+.inp{width:100%;padding:12px var(--s3);border-radius:var(--r-btn);border:1.5px solid var(--line);background:var(--cream);font-family:inherit;font-size:var(--fs-md);font-weight:700;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.inp:focus{outline:0;border-color:var(--orange);box-shadow:0 0 0 4px rgba(var(--rgb2),.2)}
+.inp.err{border-color:var(--urgent);animation:shake .4s}
+.inp.big{font-size:var(--fs-lg);text-align:center;letter-spacing:3px;text-transform:uppercase;padding:16px}
+.login-err{min-height:20px;margin-bottom:var(--s3);font-size:var(--fs-sm);font-weight:700;color:var(--red)}
+.login-err.ok{color:var(--green)}
+.link-btn{margin-top:var(--s3);padding:var(--s2) var(--s3);font-size:var(--fs-sm);font-weight:700;color:var(--ink-soft);border-radius:var(--r-btn);transition:all .2s}
+.link-btn:hover{color:var(--red);background:var(--cream-2)}
+.owner-card{margin-top:var(--s4);padding-top:var(--s4);border-top:1px dashed var(--line);text-align:left}
+.owner-card h3{font-size:var(--fs-md);font-weight:800;margin-bottom:var(--s3);display:flex;align-items:center;gap:var(--s2)}
+.check{display:flex;align-items:center;gap:var(--s2);font-size:var(--fs-sm);font-weight:600;margin-bottom:var(--s3)}
+.check input{width:18px;height:18px;accent-color:var(--red)}
+
+/* ===== Admin ===== */
+.admin-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:var(--s4);align-items:start}
+.card{background:var(--white);border-radius:var(--r-lg);box-shadow:var(--sh-1);padding:var(--s4);transition:box-shadow .2s}
+.card+.card{margin-top:var(--s3)}
+.card h3{font-size:var(--fs-lg);font-weight:800;display:flex;align-items:center;gap:var(--s2);margin-bottom:var(--s3)}
+.card h3 small{margin-left:auto;font-size:var(--fs-xs);font-weight:700;color:var(--ink-soft);background:var(--cream-2);padding:3px 10px;border-radius:var(--r-pill)}
+.a-cat{margin:var(--s4) 0 var(--s1);font-size:var(--fs-xs);font-weight:800;color:var(--red);text-transform:uppercase;letter-spacing:.8px;display:flex;align-items:center;gap:var(--s2)}
+.a-cat:first-of-type{margin-top:0}
+.a-cat svg{width:16px;height:16px}
+.a-row{display:grid;grid-template-columns:minmax(0,1fr) 130px auto;gap:var(--s2);align-items:center;padding:var(--s2) 0;animation:rowIn .3s var(--ease)}
+.a-row .inp{padding:10px 12px;font-size:var(--fs-sm)}
+.a-row.dirty .inp{border-color:var(--orange);background:var(--cream-2)}
+.a-act{display:flex;gap:var(--s2);min-width:84px;justify-content:flex-end}
+.btn-sm{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 14px;border-radius:var(--r-btn);font-weight:800;font-size:var(--fs-sm);color:#fff;background:var(--green);transition:transform .15s,filter .2s,background .2s,color .2s}
+.btn-sm:hover{filter:brightness(1.1);transform:translateY(-1px)}.btn-sm:active{transform:scale(.95)}
+.btn-sm.danger{background:var(--cream-2);color:var(--red);padding:0 12px}
+.btn-sm.danger:hover{background:var(--red);color:#fff;filter:none}
+.btn-sm.danger.confirm{background:var(--red);color:#fff;animation:pop .3s var(--ease)}
+.btn-sm.neutral{background:var(--charcoal);}
+.a-row:not(.dirty) [data-act=save]{display:none}
+.price-wrap{position:relative}.price-wrap span{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:var(--fs-xs);font-weight:800;color:var(--ink-soft);pointer-events:none}
+.price-wrap .inp{padding-left:38px}
+.a-empty{text-align:center;color:var(--ink-soft);padding:var(--s5) var(--s3);font-size:var(--fs-sm)}
+.a-empty svg{width:54px;height:54px;margin:0 auto var(--s2);opacity:.4}
+.gate{max-width:420px;margin:var(--s5) auto;text-align:center}
+.gate .login-logo{width:64px;height:64px}
+.gate p{color:var(--ink-soft);font-size:var(--fs-sm);margin-bottom:var(--s4)}
+.head-actions{display:flex;gap:var(--s2);align-items:center}
+
+@media (max-width:1000px){.admin-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.a-row{grid-template-columns:minmax(0,1fr) 110px}.a-act{grid-column:1/-1;justify-content:flex-end}}
+
+/* ===== Restaurant name (big) + footer ===== */
+.brand h1{font-size:26px;letter-spacing:-.5px;max-width:min(440px,60vw)}
+.brand small{font-size:11px}
+.view{min-height:calc(100vh - 170px)}
+.powered{text-align:center;padding:var(--s3) var(--s3) var(--s4);font-size:var(--fs-xs);font-weight:600;color:var(--ink-soft);letter-spacing:.4px;transition:color .4s}
+.powered b{color:var(--red);font-weight:800}
+body.dark .powered{color:#7d756b}
+.login-card .powered{padding:var(--s4) 0 0}
+@media (max-width:820px){.brand h1{font-size:22px}}
+
+/* ===== Header: logout button + mobile layout ===== */
+.logout-btn{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.18);color:#fff;transition:all .2s}
+.logout-btn:hover{background:#fff;color:var(--red-dark);transform:scale(1.06)}.logout-btn:active{transform:scale(.92)}
+.pm{position:fixed;inset:0;z-index:150;background:rgba(30,12,12,.55);backdrop-filter:blur(4px);display:none;place-items:center;padding:var(--s3)}
+.pm.on{display:grid;animation:viewIn .25s var(--ease)}
+.pm .gate{margin:0;width:100%;max-width:400px;box-shadow:var(--sh-3)}
+.pm .cancel{margin-top:var(--s2);width:100%;padding:10px;border-radius:var(--r-btn);font-weight:700;font-size:var(--fs-sm);color:var(--ink-soft);transition:all .2s}
+.pm .cancel:hover{background:var(--cream-2);color:var(--red)}
+@media (max-width:820px){
+  .app-header{gap:var(--s2) var(--s3);padding:calc(var(--s3) + env(safe-area-inset-top)) var(--s3) var(--s3)}
+  .brand{order:1;flex:1;min-width:0}
+  .brand>div{min-width:0}
+  .brand h1{max-width:100%;font-size:22px}
+  .logout-btn{order:2}
+  .tabs{order:3;width:100%;margin-left:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+  .tab{flex-direction:column;justify-content:center;gap:2px;padding:8px 2px;font-size:11px;min-width:0;border-radius:var(--r-card)}
+  .tab-ind{border-radius:var(--r-card)}
+  .tab .ico{width:20px;height:20px}
+  .tab .count{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;font-size:10px}
+  .view-head{align-items:flex-start}
+  .head-actions,.demo-badge{max-width:100%}
+}
+.cashier>*,.admin-grid>*{min-width:0}
+html,body{overflow-x:hidden}
+
+/* ===== Store select ===== */
+.login-card{max-width:480px}
+.login-card .pane[hidden]{display:none!important}
+.store-list{display:flex;flex-direction:column;gap:var(--s2);max-height:min(46vh,380px);overflow-y:auto;margin:0 calc(-1*var(--s1)) var(--s3);padding:var(--s1)}
+.store-btn{display:flex;align-items:center;gap:var(--s3);width:100%;text-align:left;padding:var(--s3);border-radius:var(--r-card);background:var(--cream);border:1.5px solid var(--line);transition:transform .2s var(--ease),box-shadow .2s,border-color .2s;animation:rowIn .3s var(--ease) backwards}
+.store-btn:hover{transform:translateY(-2px);box-shadow:var(--sh-2);border-color:var(--orange)}.store-btn:active{transform:scale(.98)}
+.store-ico{width:44px;height:44px;flex:none;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--soft1),var(--soft2));color:var(--red)}
+.store-name{flex:1;min-width:0;font-weight:800;font-size:var(--fs-md);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.store-go{color:var(--ink-soft);flex:none;transition:transform .2s}.store-btn:hover .store-go{transform:translateX(4px);color:var(--orange)}
+.store-note{color:var(--ink-soft);font-size:var(--fs-sm);padding:var(--s4) var(--s3);text-align:center;border:1.5px dashed var(--line);border-radius:var(--r-card)}
+.pane-head{display:flex;align-items:center;gap:var(--s2);margin-bottom:var(--s3);text-align:left}
+.pane-head h3{font-size:var(--fs-lg);font-weight:800;flex:1}
+.back-btn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--cream-2);transition:all .2s}
+.back-btn:hover{background:var(--orange);color:#fff}
+.btn-outline{width:100%;display:flex;align-items:center;justify-content:center;gap:var(--s2);padding:14px;border-radius:var(--r-card);font-weight:800;font-size:var(--fs-md);color:var(--red);border:2px solid var(--red);background:transparent;transition:all .2s}
+.btn-outline:hover{background:var(--red);color:#fff;transform:translateY(-2px)}.btn-outline:active{transform:scale(.98)}
+.pick-name{font-size:var(--fs-lg);font-weight:800;text-align:center;margin-bottom:var(--s3)}
+.pane>p{color:var(--ink-soft);font-size:var(--fs-sm);margin:var(--s2) 0 var(--s4)}
+
+/* ================= ZABA tech v2 ================= */
+:root{--rgb:247,127,0;--rgb2:230,57,70;--soft1:#FFE9D0;--soft2:#FFD6D9;--st-pending:#E63946}
+html,body{overflow-x:hidden}
+body{background:var(--cream)}
+.hide-d{display:none}
+.brand small{letter-spacing:.8px}
+.logout-btn{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.18);color:#fff;transition:all .2s}
+.logout-btn:hover{background:#fff;color:var(--red-dark);transform:scale(1.06)}.logout-btn:active{transform:scale(.92)}
+.powered{text-align:center;padding:var(--s3) var(--s3) var(--s4);font-size:var(--fs-xs);font-weight:600;color:var(--ink-soft);letter-spacing:.4px}
+.powered b{color:var(--red);font-weight:800}
+body.dark .powered{color:#7d756b}
+.login-card .powered{padding:var(--s4) 0 0}
+.view{min-height:calc(100vh - 210px)}
+.cashier>*,.admin-grid>*{min-width:0}
+
+/* offer banner */
+.offer{display:flex;align-items:center;justify-content:center;gap:var(--s2);padding:10px var(--s3);background:var(--red-dark);color:#fff;font-weight:800;font-size:var(--fs-sm);text-align:center;position:relative;overflow:hidden}
+.offer::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(-100%);animation:shine 3.2s infinite}
+@keyframes shine{to{transform:translateX(100%)}}
+.offer .ico{width:18px;height:18px;flex:none}
+
+/* whatsapp + cart bar */
+.wa-fab{position:fixed;right:24px;bottom:24px;z-index:70;display:inline-flex;align-items:center;gap:var(--s2);height:54px;padding:0 22px;border-radius:99px;background:#25D366;color:#fff;font-weight:800;font-size:var(--fs-md);text-decoration:none;box-shadow:0 8px 24px rgba(37,211,102,.45);transition:transform .2s,box-shadow .2s}
+.wa-fab:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(37,211,102,.55)}.wa-fab:active{transform:scale(.96)}
+.wa-fab .ico{width:24px;height:24px}
+.cart-bar{display:none;position:fixed;left:12px;right:12px;bottom:78px;z-index:65;height:54px;padding:0 var(--s3);align-items:center;justify-content:space-between;border-radius:var(--r-card);color:#fff;font-weight:800;background:linear-gradient(135deg,var(--red),var(--orange));box-shadow:0 8px 24px rgba(var(--rgb),.45)}
+.cart-bar.show{display:flex;animation:viewIn .25s var(--ease)}
+body.has-wa .cart-bar{right:76px}
+
+/* theme swatches + switch */
+.swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
+.sw{position:relative;height:56px;border-radius:12px;border:2px solid transparent;color:#fff;font-weight:800;font-size:12px;display:grid;place-items:end center;padding-bottom:6px;transition:transform .15s,box-shadow .2s}
+.sw:hover{transform:translateY(-2px)}.sw:active{transform:scale(.95)}
+.sw.on{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink)}
+.sw .ico{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:18px;height:18px;opacity:0}
+.sw.on .ico{opacity:1}
+.switch{display:flex;align-items:center;gap:var(--s2);margin-top:var(--s2);font-size:var(--fs-sm);font-weight:700;cursor:pointer}
+.switch input{width:20px;height:20px;accent-color:var(--red)}
+.pm .field label.sub{text-transform:none;letter-spacing:0}
+.pm .gate{max-height:92vh;overflow:auto}
+.pm.big .gate{max-width:520px;text-align:left}
+.pm.big h3{justify-content:flex-start}
+.mini{font-size:var(--fs-xs);color:var(--ink-soft);margin-top:4px}
+
+/* kitchen status colors stay semantic */
+.col[data-s=pending] .col-head{border-color:var(--st-pending)}
+.col[data-s=pending] .dot{background:var(--st-pending)}
+.k-card[data-s=pending]{border-left-color:var(--st-pending)}
+.k-btn.to-prep{background:var(--st-pending)}
+
+/* ================= Master dashboard ================= */
+.m-head{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap;padding:14px var(--s4);background:linear-gradient(135deg,var(--red),var(--orange));color:#fff;box-shadow:var(--sh-2)}
+.m-head h1{font-size:var(--fs-lg);font-weight:800;letter-spacing:-.3px;line-height:1.1}
+.m-head small{display:block;font-size:11px;opacity:.85;font-weight:600;letter-spacing:.8px;text-transform:uppercase}
+.m-head .right{margin-left:auto;display:flex;gap:var(--s2);align-items:center;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.2);font-size:12px;font-weight:800}
+.chip .pulse{width:8px;height:8px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 0 rgba(74,222,128,.7);animation:ping 1.8s infinite}
+.chip.warn .pulse{background:#FBBF24}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.m-main{max-width:1300px;margin:0 auto;padding:var(--s4);min-height:calc(100vh - 170px)}
+.m-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:var(--s3);margin-bottom:var(--s4)}
+.m-stat{display:flex;align-items:center;gap:var(--s3);padding:var(--s4);background:#fff;border-radius:var(--r-lg);box-shadow:var(--sh-1);transition:transform .2s var(--ease),box-shadow .2s}
+.m-stat:hover{transform:translateY(-3px);box-shadow:var(--sh-2)}
+.m-stat .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;flex:none;background:linear-gradient(135deg,var(--red),var(--orange))}
+.m-stat.ok .ic{background:linear-gradient(135deg,#2FB36D,#4ADE80)}
+.m-stat.bad .ic{background:linear-gradient(135deg,#E5484D,#FF7A80)}
+.m-stat small{display:block;font-size:var(--fs-xs);font-weight:800;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.7px}
+.m-stat strong{display:block;font-size:34px;font-weight:800;letter-spacing:-1px;line-height:1.1;font-variant-numeric:tabular-nums}
+.m-bar{display:flex;gap:var(--s3);flex-wrap:wrap;margin-bottom:var(--s4)}
+.m-search{position:relative;flex:1;min-width:220px}
+.m-search .inp{padding-left:46px;height:52px;background:#fff}
+.m-search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--ink-soft)}
+.m-bar .btn-send{width:auto;padding:0 var(--s4);height:52px}
+.m-bar .btn-ghost{margin:0;height:52px}
+.m-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:var(--s3)}
+.m-card{background:#fff;border-radius:var(--r-lg);box-shadow:var(--sh-1);border:2px solid transparent;border-left:7px solid var(--c,var(--red));padding:var(--s3) var(--s4) var(--s3);transition:transform .2s var(--ease),box-shadow .2s;animation:cardIn .4s var(--ease) backwards;min-width:0}
+.m-card:hover{transform:translateY(-3px);box-shadow:var(--sh-2)}
+.m-card.err{border:2px solid var(--urgent);box-shadow:0 0 0 4px rgba(255,59,74,.14)}
+.m-card.new{animation:pop .6s var(--ease)}
+.m-top{display:flex;align-items:center;gap:var(--s2);margin-bottom:var(--s3)}
+.m-top h3{flex:1;min-width:0;font-size:var(--fs-lg);font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m-state{flex:none;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:800;background:#E3F8EC;color:#1E8A52}
+.m-card.err .m-state{background:#FDE7E7;color:#C0262D}
+.m-row{display:flex;align-items:center;gap:var(--s2);padding:8px 0;border-top:1px dashed var(--line)}
+.m-row dt{width:112px;flex:none;font-size:var(--fs-xs);font-weight:800;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.5px}
+.m-row dd{flex:1;min-width:0;display:flex;align-items:center;gap:var(--s2);font-weight:700;font-size:var(--fs-sm)}
+.m-row code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;font-weight:800;background:var(--cream-2);padding:4px 10px;border-radius:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.m-row .none{color:var(--ink-soft);font-weight:600}
+.copy{width:32px;height:32px;flex:none;border-radius:8px;display:grid;place-items:center;background:var(--cream-2);color:var(--ink-soft);transition:all .15s}
+.copy:hover{background:var(--red);color:#fff}.copy:active{transform:scale(.9)}
+.copy .ico{width:16px;height:16px}
+.m-err{margin-top:var(--s2);padding:10px var(--s3);border-radius:var(--r-btn);background:#FDE7E7;color:#B42318;font-size:var(--fs-xs);font-weight:700;line-height:1.5}
+.m-foot{margin-top:var(--s2);font-size:var(--fs-xs);color:var(--ink-soft);display:flex;justify-content:space-between;gap:var(--s2)}
+.m-empty{grid-column:1/-1;text-align:center;padding:var(--s6) var(--s3);color:var(--ink-soft);background:#fff;border-radius:var(--r-lg);box-shadow:var(--sh-1)}
+.m-empty h3{color:var(--ink);font-size:var(--fs-lg);margin-bottom:var(--s2)}
+
+/* ================= Mobile = app style ================= */
+@media (max-width:1000px){
+  .cart-bar.canshow{display:none}
+}
+@media (max-width:820px){
+  body{padding-bottom:84px}
+  .app-header{flex-wrap:nowrap;gap:var(--s3);padding:calc(12px + env(safe-area-inset-top)) var(--s3) 12px;position:sticky}
+  .brand{order:1;flex:1;min-width:0}
+  .brand h1{font-size:21px;max-width:100%}
+  .logout-btn{order:2}
+  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:80;order:0;width:auto;margin:0;border-radius:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -4px 22px rgba(0,0,0,.14);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .tab{flex-direction:column;justify-content:center;gap:2px;padding:8px 2px;font-size:11px;min-width:0;color:var(--ink-soft);border-radius:14px}
+  .tab:hover{color:var(--ink-soft)}
+  .tab.active{color:var(--red);background:var(--cream-2)}
+  .tab-ind{display:none}
+  .tab .count{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;font-size:10px;background:var(--st-pending)}
+  body.dark .tabs{background:#1f1f1f}
+  body.dark .tab{color:#9a9186}
+  body.dark .tab.active{background:rgba(255,255,255,.1);color:#fff}
+  .toasts{bottom:96px}
+  .wa-fab{right:12px;bottom:78px;width:54px;padding:0;justify-content:center}
+  .wa-fab span{display:none}
+  .view{padding:var(--s3);min-height:calc(100vh - 230px)}
+  .view-head h2{font-size:24px}
+  .m-head{padding:12px var(--s3)}
+  .m-main{padding:var(--s3)}
+  .m-grid{grid-template-columns:minmax(0,1fr)}
+  .m-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
+  .m-stat{flex-direction:column;align-items:flex-start;gap:var(--s2);padding:var(--s3)}
+  .m-stat .ic{width:36px;height:36px;border-radius:12px}.m-stat .ic .ico{width:18px;height:18px}
+  .m-stat strong{font-size:26px}
+  .m-stat small{font-size:10px}
+  .m-bar .btn-send{width:100%}
+  .m-row dt{width:92px}
+  .swatches{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (min-width:1001px){.cart-bar{display:none!important}}
+
+
+/* ================= zaba AI ================= */
+.mini.bad,#modeLogin.bad{color:var(--urgent,#E5484D);font-weight:700}
+.link-btn{display:block;width:100%;margin-top:var(--s2)}
+.ai-fab{display:none;position:fixed;right:24px;bottom:24px;z-index:68;width:54px;height:54px;border-radius:50%;place-items:center;color:#fff;background:linear-gradient(135deg,var(--red),var(--orange));box-shadow:0 8px 24px rgba(var(--rgb),.45);transition:transform .2s,box-shadow .2s}
+.ai-fab svg{width:26px;height:26px}
+.ai-fab:hover{transform:translateY(-3px) scale(1.04)}.ai-fab:active{transform:scale(.94)}
+body.in-shop .ai-fab,body.on-master .ai-fab{display:grid}
+body.in-shop.has-wa .ai-fab{bottom:92px}
+.ai-panel{position:fixed;right:24px;bottom:160px;z-index:90;width:380px;max-width:calc(100vw - 24px);height:min(540px,calc(100vh - 190px));display:flex;flex-direction:column;background:#fff;color:var(--ink);border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.28);overflow:hidden;animation:viewIn .25s var(--ease)}
+.ai-panel[hidden]{display:none}
+body.on-master .ai-panel{bottom:92px}
+.ai-head{display:flex;align-items:center;gap:8px;padding:12px;background:linear-gradient(135deg,var(--red),var(--orange));color:#fff}
+.ai-av{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.22);display:grid;place-items:center;flex:none}
+.ai-av svg{width:22px;height:22px}
+.ai-t{flex:1;min-width:0;line-height:1.15}.ai-t strong{display:block;font-size:17px;font-weight:800}.ai-t small{font-size:11px;opacity:.9;font-weight:600}
+.ai-head button{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;color:#fff;background:rgba(0,0,0,.14);transition:background .15s}
+.ai-head button:hover{background:rgba(0,0,0,.3)}
+.ai-head button svg{width:18px;height:18px}
+.ai-msgs{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:10px;background:var(--cream);overscroll-behavior:contain}
+.ai-m{max-width:86%;padding:10px 13px;border-radius:16px;font-size:14.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;animation:viewIn .2s var(--ease)}
+.ai-m.bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px}
+.ai-m.me{align-self:flex-end;color:#fff;background:linear-gradient(135deg,var(--red),var(--orange));border-bottom-right-radius:5px}
+.ai-m.err{align-self:stretch;max-width:100%;background:#FDE7E7;color:#B42318;font-weight:600;font-size:13.5px}
+.ai-m.typing{display:flex;gap:5px;padding:13px 14px}
+.ai-m.typing i{width:8px;height:8px;border-radius:50%;background:var(--red);opacity:.4;animation:aiDot 1s infinite}
+.ai-m.typing i:nth-child(2){animation-delay:.15s}.ai-m.typing i:nth-child(3){animation-delay:.3s}
+@keyframes aiDot{0%,80%,100%{transform:translateY(0);opacity:.35}40%{transform:translateY(-5px);opacity:1}}
+.ai-form{display:flex;align-items:flex-end;gap:8px;padding:10px;background:#fff;border-top:1px solid var(--line)}
+.ai-form textarea{flex:1;min-width:0;resize:none;max-height:110px;padding:11px 13px;border-radius:14px;border:2px solid var(--line);background:var(--cream);font:inherit;font-size:15px;color:var(--ink);outline:none;line-height:1.4}
+.ai-form textarea:focus{border-color:var(--red)}
+.ai-form button{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--red),var(--orange));transition:transform .15s,opacity .15s}
+.ai-form button:disabled{opacity:.5}.ai-form button:active{transform:scale(.92)}
+.ai-form button svg{width:20px;height:20px}
+body.dark .ai-panel{background:#232323;color:#f1ebe3}body.dark .ai-msgs{background:#1a1a1a}body.dark .ai-m.bot{background:#2c2c2c;border-color:#3a3a3a;color:#f1ebe3}body.dark .ai-form{background:#232323;border-color:#3a3a3a}body.dark .ai-form textarea{background:#1a1a1a;border-color:#3a3a3a;color:#f1ebe3}
+@media (max-width:820px){
+  body.in-shop .ai-fab{right:12px;bottom:142px}
+  body.in-shop.has-wa .ai-fab{bottom:142px}
+  body.on-master .ai-fab{right:12px;bottom:18px}
+  .ai-panel{left:8px;right:8px;width:auto;max-width:none;bottom:76px;height:min(70vh,560px)}
+  body.on-master .ai-panel{bottom:8px}
+  body.ai-open .ai-fab{display:none!important}
+  .ai-form textarea{font-size:16px}
+}
+
+/* ================= Easypaisa + customer page ================= */
+.link-row{display:flex;gap:var(--s2)}.link-row .inp{flex:1;min-width:0;font-size:13px}.link-row .btn-sm{flex:none}
+.p-row{display:flex;align-items:center;gap:var(--s2);padding:10px 0;border-top:1px dashed var(--line)}
+.p-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.p-info b{font-size:var(--fs-sm)}.p-info span{font-size:var(--fs-xs);color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p-ok{padding:4px 12px;border-radius:99px;background:#E3F8EC;color:#1E8A52;font-weight:800;font-size:12px}
+.btn-sm.confirm{background:#1E8A52}
+.k-badges{display:flex;gap:6px;flex-wrap:wrap;min-width:0}
+.badge.pay{font-size:12px;padding:4px 10px}
+.badge.pay.paid{background:rgba(74,222,128,.18);color:#6EE7A0}.badge.pay.unpaid{background:rgba(255,184,0,.2);color:#FFC94D}.badge.pay.cash{background:rgba(255,255,255,.12);color:#d8d2c8}
+#cust .cashier{align-items:start}
+.cust-fail{margin:var(--s4) auto;max-width:560px;padding:var(--s5);text-align:center;font-weight:700;color:#B42318;background:#FDE7E7}
+.cust-closed{margin-bottom:var(--s3);padding:12px var(--s3);border-radius:var(--r-btn);background:#FFF4D6;color:#8A5A00;font-weight:700;text-align:center}
+.pay-row{display:flex;gap:var(--s2)}.pay-row button{flex:1;padding:12px;border-radius:var(--r-btn);border:2px solid var(--line);background:var(--cream);font-weight:800;color:var(--ink-soft);transition:all .15s}
+.pay-row button.on{border-color:var(--red);color:var(--red);background:var(--cream-2)}
+#cust .summary-bottom .field{margin-bottom:var(--s2)}
+.done-card{max-width:520px;margin:var(--s4) auto;padding:var(--s5);text-align:center}
+.done-tick{width:64px;height:64px;margin:0 auto var(--s3);border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--red),var(--orange));animation:pop .5s var(--ease)}
+.done-tick .ico{width:32px;height:32px}
+.done-card h2{font-size:var(--fs-xl,26px);font-weight:800;margin-bottom:var(--s2)}
+.ep-box{margin:var(--s4) 0;padding:var(--s4);border-radius:var(--r-lg);background:var(--cream-2);border:2px dashed var(--red);text-align:center}
+.ep-title{font-weight:800;color:var(--red);text-transform:uppercase;letter-spacing:.8px;font-size:12px}
+.ep-num{font-size:30px;font-weight:800;letter-spacing:2px;margin:6px 0;font-variant-numeric:tabular-nums;word-break:break-all}
+.ep-name{font-weight:700;color:var(--ink-soft);margin-bottom:4px}
+.ep-amt{margin:var(--s2) 0 var(--s3)}
+.ep-steps{text-align:left;margin:var(--s3) 0;padding-left:20px;font-size:var(--fs-sm);line-height:1.6}
+.ep-box .btn-send.wa{background:#25D366;text-decoration:none;margin-top:var(--s2)}
+.ep-state{margin-top:var(--s3);padding:10px;border-radius:var(--r-btn);background:#FFF4D6;color:#8A5A00;font-weight:700;font-size:var(--fs-sm)}
+.ep-state.ok{background:#E3F8EC;color:#1E8A52}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-pizza" viewBox="0 0 24 24"><path d="M12 2 3 20.5a1 1 0 0 0 1.4 1.2c5.1-2.4 10.1-2.4 15.2 0a1 1 0 0 0 1.4-1.2z"/><path d="M5.6 9.2c4.2-1.8 8.6-1.8 12.8 0"/><circle cx="12" cy="11" r="1.3"/><circle cx="9.5" cy="16" r="1.3"/><circle cx="14.8" cy="16.5" r="1.3"/></symbol>
+    <symbol id="i-burger" viewBox="0 0 24 24"><path d="M4 10a8 6 0 0 1 16 0z"/><path d="M3 14h18"/><path d="M4 18h16a0 0 0 0 1 0 0 2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8 7h.01M12 6h.01M16 7h.01"/></symbol>
+    <symbol id="i-chicken" viewBox="0 0 24 24"><path d="M15 3a6 6 0 0 1 3 11l-3 3a6 6 0 0 1-8-1l-2 2a2 2 0 0 1-3-3l2-2a6 6 0 0 1 3-8z" transform="rotate(8 12 12)"/><path d="M9 9l5 5"/></symbol>
+    <symbol id="i-fries" viewBox="0 0 24 24"><path d="M6 10h12l-1.5 11h-9z"/><path d="M8 10 7.5 4M11 10l-.5-7M14 10l.5-7M17 10l-.5-5"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24"><path d="M6 6h12l-1.5 15h-9z"/><path d="M5 6h14M13 6l2-4"/><path d="M7 12h10"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 2v20l3-2 2 2 2-2 2 2 2-2 3 2V2l-3 2-2-2-2 2-2-2-2 2z"/><path d="M9 8h6M9 12h6"/></symbol>
+    <symbol id="i-cashier" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 8h8M8 12h3M8 16h3M14 12h2M14 16h2"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M8 17v-6M13 17V7M18 17v-9"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><path d="M3 9h18M5 9v10M19 9v10M7 5h10l2 4H5z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-plate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M3 6h9M18 6h3M3 12h3M12 12h9M3 18h11M20 18h1"/><circle cx="15" cy="6" r="2.5"/><circle cx="9" cy="12" r="2.5"/><circle cx="17" cy="18" r="2.5"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9l1-5h16l1 5M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 12v8h14v-8"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3 21l1.6-5A9 9 0 1 1 8 19.4z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1.5-1.5-2.5-1.500-1 1c-1-.5-2-1.500-2.500-2.500l1-1L9.500 7z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.300 5.700M20 4v7h-7"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ LOGIN: Shop Code only ============ -->
+<div class="login" id="login" hidden>
+  <div class="login-card">
+    <div class="login-logo"><svg class="ico" style="stroke-width:1.8"><use href="#i-store"/></svg></div>
+    <h1>ZABA tech</h1>
+    <p>Enter your Shop Code to open your shop.</p>
+    <form id="loginForm" autocomplete="off">
+      <div class="field">
+        <label for="shopInput">Shop Code</label>
+        <input id="shopInput" class="inp big" placeholder="SHOP CODE" maxlength="20" autocapitalize="characters" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="login-err" id="loginErr"></div>
+      <button class="btn-send" id="loginBtn" type="submit"><svg class="ico"><use href="#i-send"/></svg><span>Open shop</span></button>
+    </form>
+    <div class="mini" id="modeLogin" style="margin-top:16px;text-align:center"></div>
+    <div class="powered">Powered by <b>ZABA tech</b></div>
+  </div>
+</div>
+
+<!-- ============ MASTER DASHBOARD (secret link only) ============ -->
+<div id="master" hidden>
+  <header class="m-head">
+    <div class="brand-logo" style="width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.2);display:grid;place-items:center"><svg class="ico"><use href="#i-shield"/></svg></div>
+    <div><h1>ZABA tech</h1><small>Master Control</small></div>
+    <div class="right"><span class="chip" id="modeMaster"></span><button class="logout-btn" id="mRefresh" title="Re-check all shops" aria-label="Refresh"><svg class="ico" style="width:20px;height:20px"><use href="#i-refresh"/></svg></button></div>
+  </header>
+  <main class="m-main">
+    <div class="m-stats">
+      <div class="m-stat"><div class="ic"><svg class="ico"><use href="#i-store"/></svg></div><div><small>Total Shops Live</small><strong id="stTotal">0</strong></div></div>
+      <div class="m-stat ok"><div class="ic"><svg class="ico"><use href="#i-check"/></svg></div><div><small>Healthy</small><strong id="stOk">0</strong></div></div>
+      <div class="m-stat bad"><div class="ic"><svg class="ico"><use href="#i-alert"/></svg></div><div><small>Need attention</small><strong id="stBad">0</strong></div></div>
+    </div>
+    <div class="m-bar">
+      <div class="m-search"><svg class="ico"><use href="#i-search"/></svg><input id="mSearch" class="inp" placeholder="Search by shop name, code or WhatsApp" autocomplete="off"></div>
+      <button class="btn-send" id="mNew" type="button"><svg class="ico"><use href="#i-plus"/></svg>Create New Store</button>
+    </div>
+    <div class="m-grid" id="mGrid"></div>
+  </main>
+  <div class="powered">Powered by <b>ZABA tech</b></div>
+</div>
+
+<!-- Master: one-time owner code -->
+<div class="pm" id="mGate" role="dialog" aria-modal="true">
+  <div class="card gate">
+    <div class="login-logo"><svg class="ico" style="stroke-width:1.8"><use href="#i-shield"/></svg></div>
+    <h3 style="justify-content:center">Master Owner Code</h3>
+    <p>Enter your Master Owner Code. It is asked only once on this device.</p>
+    <form id="mGateForm" autocomplete="off">
+      <div class="field"><input id="mGateInput" class="inp big" type="password" placeholder="••••••••" autocomplete="off" style="text-transform:none"></div>
+      <div class="login-err" id="mGateErr"></div>
+      <button class="btn-send" id="mGateBtn" type="submit"><svg class="ico"><use href="#i-check"/></svg>Continue</button>
+      <button class="link-btn" id="mFirst" type="button" hidden>First time? Create the master account with this code</button>
+    </form>
+      </div>
+</div>
+
+<!-- Master: create store -->
+<div class="pm big" id="mCreate" role="dialog" aria-modal="true">
+  <div class="card gate">
+    <h3><svg class="ico"><use href="#i-plus"/></svg>Create New Store</h3>
+    <form id="createForm" autocomplete="off">
+      <div class="field"><label for="cName">Shop Name</label><input id="cName" class="inp" maxlength="40" placeholder="e.g. Arman Restaurant"></div>
+      <div class="field"><label for="cCode">Shop Code (must be unique)</label><input id="cCode" class="inp" maxlength="20" placeholder="e.g. ARMAN786" autocapitalize="characters" spellcheck="false" style="letter-spacing:2px;font-weight:800"></div>
+      <div class="field"><label for="cPass">Owner Password</label><input id="cPass" class="inp" maxlength="30" placeholder="At least 4 characters" autocomplete="off"></div>
+      <div class="field"><label for="cWa">WhatsApp Number (optional)</label><input id="cWa" class="inp" inputmode="tel" placeholder="e.g. 03001234567"><div class="mini">Leave empty if the shop has no WhatsApp. The store is still created.</div></div>
+      <div class="field"><label>Shop Color Theme</label><div class="swatches" id="cSwatches"></div></div>
+      <div class="field"><label for="cOffer">Offer Banner (optional)</label><input id="cOffer" class="inp" maxlength="80" placeholder="e.g. 20% OFF Today"><div class="mini">If filled, it shows at the top of the shop page. Empty shows nothing.</div></div>
+      <div class="login-err" id="cErr"></div>
+      <button class="btn-send" id="cBtn" type="submit"><svg class="ico"><use href="#i-plus"/></svg><span>Create store</span></button>
+    </form>
+    <button class="cancel" id="cCancel" type="button">Cancel</button>
+  </div>
+</div>
+
+<!-- ============ SHOP APP ============ -->
+<div id="shopApp" hidden>
+<header class="app-header">
+  <div class="brand">
+    <div class="brand-logo"><svg class="ico" viewBox="0 0 24 24" style="width:26px;height:26px"><use href="#i-store"/></svg></div>
+    <div><h1 id="shopName">Shop</h1><small>ZABA tech</small></div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <span class="tab-ind" id="tabInd"></span>
+    <button class="tab active" data-tab="cashier"><svg class="ico"><use href="#i-cashier"/></svg>Cashier</button>
+    <button class="tab" data-tab="kitchen"><svg class="ico"><use href="#i-flame"/></svg>Kitchen <span class="count" id="kCount">0</span></button>
+    <button class="tab" data-tab="dashboard"><svg class="ico"><use href="#i-chart"/></svg>Dashboard</button>
+    <button class="tab" data-tab="admin"><svg class="ico"><use href="#i-gear"/></svg>Admin</button>
+  </nav>
+  <button class="logout-btn" id="logoutBtn" title="Log out" aria-label="Log out"><svg class="ico" style="width:20px;height:20px"><use href="#i-logout"/></svg></button>
+</header>
+<div class="offer" id="offerBar" hidden><svg class="ico"><use href="#i-tag"/></svg><span id="offerText"></span></div>
+
+<main class="view active" id="view-cashier">
+  <div class="view-head">
+    <div><h2>New Order</h2><p>Tap items to add them to the current order.</p></div>
+    <div class="demo-badge" id="modeBadge"></div>
+  </div>
+  <div class="cashier">
+    <section>
+      <div class="cat-tabs" id="catTabs"></div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </section>
+    <aside class="summary" id="summary">
+      <div class="summary-top">
+        <h3><svg class="ico"><use href="#i-receipt"/></svg>Current Order</h3>
+        <div class="seg" id="seg">
+          <span class="seg-ind"></span>
+          <button class="active" data-type="table">Dine-in Table</button>
+          <button data-type="takeaway">Takeaway</button>
+        </div>
+        <div class="table-field" id="tableField">
+          <label for="tableNo">Table number</label>
+          <input id="tableNo" type="text" inputmode="numeric" maxlength="3" placeholder="e.g. 7" autocomplete="off">
+        </div>
+      </div>
+      <div class="order-list" id="orderList"></div>
+      <div class="summary-bottom">
+        <div class="total-row"><span>Total</span><strong id="total">Rs. 0</strong></div>
+        <button class="btn-send" id="sendBtn" disabled><svg class="ico"><use href="#i-send"/></svg>Send to Kitchen</button>
+        <button class="btn-clear" id="clearBtn">Clear order</button>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<main class="view" id="view-kitchen">
+  <div class="view-head">
+    <div><h2>Kitchen Display</h2><p>Orders turn red if pending too long.</p></div>
+    <div class="demo-badge"><b>Info</b><span>Urgent alert uses a 30-second threshold to represent 5 minutes in a real deployment.</span></div>
+  </div>
+  <div id="kitchenRoot"></div>
+</main>
+
+<main class="view" id="view-dashboard">
+  <div class="view-head"><div><h2>Dashboard</h2><p>Today's performance at a glance.</p></div></div>
+  <div id="dashRoot"></div>
+</main>
+
+<main class="view" id="view-admin">
+  <div class="view-head">
+    <div><h2>Admin Panel</h2><p>Edit your menu and shop settings. Changes go live instantly.</p></div>
+    <div class="head-actions" id="adminActions"></div>
+  </div>
+  <div id="adminRoot"></div>
+</main>
+
+<div class="powered">Powered by <b>ZABA tech</b></div>
+<a class="wa-fab" id="waFab" href="#" hidden><svg class="ico"><use href="#i-wa"/></svg><span>WhatsApp Order</span></a>
+<button class="cart-bar" id="cartBar" type="button"><span id="cartBarTxt">0 items</span><span>View order →</span></button>
+</div>
+
+<!-- Admin unlock / reset PIN -->
+<div class="pm" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+  <div class="card gate">
+    <div class="login-logo"><svg class="ico" style="stroke-width:1.8"><use href="#i-lock"/></svg></div>
+    <h3 id="pmTitle" style="justify-content:center">System is Locked</h3>
+    <p id="pmText"></p>
+    <form id="pmForm" autocomplete="off">
+      <div class="field" id="pmPassField" hidden><label for="pmPass">Owner Password</label><input id="pmPass" class="inp" type="password" autocomplete="off" style="text-transform:none"></div>
+      <div class="field"><label for="pmInput" id="pmLbl">Admin PIN</label><input id="pmInput" class="inp big" type="password" inputmode="numeric" maxlength="8" placeholder="••••" style="text-transform:none" autocomplete="off"></div>
+      <div class="login-err" id="pmErr"></div>
+      <button class="btn-send" id="pmBtn" type="submit"><svg class="ico"><use href="#i-check"/></svg><span>Unlock</span></button>
+    </form>
+    <button class="link-btn" id="pmForgot" type="button">Forgot PIN?</button>
+    <button class="cancel" id="pmCancel" type="button">Cancel</button>
+  </div>
+</div>
+
+<button class="ai-fab" id="aiFab" type="button" aria-label="Open zaba AI chat" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01" stroke-width="3"/></svg></button>
+<section class="ai-panel" id="aiPanel" role="dialog" aria-label="zaba AI" hidden>
+  <header class="ai-head">
+    <div class="ai-av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div>
+    <div class="ai-t"><strong>zaba AI</strong><small>Hotel &amp; restaurant assistant</small></div>
+    <button type="button" id="aiClear" title="Clear chat" aria-label="Clear chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button>
+    <button type="button" id="aiMin" title="Minimize" aria-label="Minimize"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+    <button type="button" id="aiClose" title="Close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </header>
+  <div class="ai-msgs" id="aiMsgs" aria-live="polite"></div>
+  <form class="ai-form" id="aiForm" autocomplete="off">
+    <textarea id="aiInput" rows="1" maxlength="1000" dir="auto" placeholder="Ask zaba AI… / اپنا سوال لکھیں"></textarea>
+    <button type="submit" id="aiSend" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
+  </form>
+</section>
+
+<!-- ============ CUSTOMER ORDER PAGE (?menu=...) ============ -->
+<div id="cust" hidden>
+<header class="app-header"><div class="brand"><div class="brand-logo"><svg class="ico" viewBox="0 0 24 24" style="width:26px;height:26px"><use href="#i-store"/></svg></div><div><h1 id="cShopName">Menu</h1><small>ZABA tech</small></div></div></header>
+<div class="offer" id="cOfferBar" hidden><svg class="ico"><use href="#i-tag"/></svg><span id="cOfferText"></span></div>
+<main class="view active" style="display:block">
+  <div class="card cust-fail" id="cFail" hidden></div>
+  <div id="cDone" hidden></div>
+  <div id="cMain">
+    <div class="view-head"><div><h2>Order online</h2><p>Tap items, then place your order.</p></div></div>
+    <div class="cust-closed" id="cClosed" hidden>This shop is not taking online orders right now.</div>
+    <div class="cashier">
+      <section><div class="cat-tabs" id="cCats"></div><div class="menu-grid" id="cGrid"></div></section>
+      <aside class="summary" id="cSummary">
+        <div class="summary-top"><h3><svg class="ico"><use href="#i-receipt"/></svg>Your order</h3>
+          <div class="seg" id="cSeg"><button class="active" data-type="takeaway">Takeaway</button><button data-type="table">Dine-in Table</button></div>
+          <div class="table-field" id="cTableField" hidden><label for="cTable">Table number</label><input id="cTable" type="text" inputmode="numeric" maxlength="3" placeholder="e.g. 7" autocomplete="off"></div>
+        </div>
+        <div class="order-list" id="cList"></div>
+        <div class="summary-bottom">
+          <div class="field"><label for="cNameIn">Your name</label><input id="cNameIn" class="inp" maxlength="40" autocomplete="name" placeholder="Your name"></div>
+          <div class="field"><label for="cPhone">Phone number</label><input id="cPhone" class="inp" inputmode="tel" maxlength="16" autocomplete="tel" placeholder="e.g. 03001234567"></div>
+          <div class="field"><label>Payment</label><div class="pay-row" id="cPayRow"><button type="button" class="on" data-pay="cash">Cash</button><button type="button" id="cPayEp" data-pay="easypaisa" hidden>Easypaisa</button></div></div>
+          <div class="total-row"><span>Total</span><strong id="cTotal">Rs. 0</strong></div>
+          <div class="login-err" id="cErr"></div>
+          <button class="btn-send" id="cPlace" disabled><svg class="ico"><use href="#i-send"/></svg><span>Place order</span></button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+<div class="powered">Powered by <b>ZABA tech</b></div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<script type="module">
+/* =====================================================================
+   ZABA tech: multi-store order + kitchen system (single file)
+   Storage: Firebase Realtime Database + Firebase Authentication (secure rules).
+            No silent fallback: if Firebase is unavailable a clear error is shown.
+            "?local" opens an explicitly labelled LOCAL DEMO (this browser only).
+   Layout:  shops/<CODE>/{config,menu,orders,meta}
+            masterbox/<KEY>/shops/<CODE>   (Master dashboard records)
+   ===================================================================== */
+const MASTER_CODE = "ZABA-OWNER-123";           // secret link: ?master=ZABA-OWNER-123
+const firebaseConfig = {   // Firebase project: zaba-tech-4736e
+  apiKey: "AIzaSyCN1VD0Bah3XAAYffxmdOMjbKz8iQApVTs",
+  authDomain: "zaba-tech-4736e.firebaseapp.com",
+  databaseURL: "https://zaba-tech-4736e-default-rtdb.firebaseio.com",
+  projectId: "zaba-tech-4736e",
+  storageBucket: "zaba-tech-4736e.firebasestorage.app",
+  messagingSenderId: "262100691722",
+  appId: "1:262100691722:web:6b1d27033f08d8199c68f3",
+  measurementId: "G-PCC5LTXGMD"
+};
+const URGENT_AFTER_MS = 30 * 1000; // 30s here represents 5 minutes in a real deployment
+const THEMES = {
+  blue:  {n:'Blue',   a:'#2563EB', b:'#38BDF8', d:'#1D4ED8'},
+  green: {n:'Green',  a:'#16A34A', b:'#4ADE80', d:'#15803D'},
+  red:   {n:'Red',    a:'#E63946', b:'#FF6B6B', d:'#C42D39'},
+  orange:{n:'Orange', a:'#F77F00', b:'#FFB347', d:'#D96A00'},
+  purple:{n:'Purple', a:'#7C3AED', b:'#C084FC', d:'#6D28D9'},
+  black: {n:'Black',  a:'#1F2937', b:'#4B5563', d:'#111827'},
+  pink:  {n:'Pink',   a:'#DB2777', b:'#F472B6', d:'#BE185D'},
+  teal:  {n:'Teal',   a:'#0D9488', b:'#2DD4BF', d:'#0F766E'}
+};
+const SAMPLE = [
+  {cat:'Pizzas', items:[['Chicken Tikka Pizza',999,'Medium'],['Fajita Pizza',1049,'Medium'],['Pepperoni Pizza',1099,'Medium'],['Veggie Supreme Pizza',949,'Medium']]},
+  {cat:'Burgers', items:[['Zinger Burger',450],['Beef Deluxe Burger',550],['Double Zinger Burger',650]]},
+  {cat:'Fried Chicken', items:[['2-Piece Fried Chicken',380],['6-Piece Bucket',1050],['12-Piece Family Bucket',1950]]},
+  {cat:'Sides', items:[['French Fries',200],['Chicken Nuggets (6pc)',350],['Garlic Bread with Cheese',280]]},
+  {cat:'Drinks', items:[['Soft Drink',120],['Fresh Lemonade',180],['Milkshake',350]]}
+];
+function sampleMenuObj(){ const o = {}; let n = 0; SAMPLE.forEach(c => c.items.forEach(([name, price, note]) => { n++; o['s' + n] = {name, price, cat:c.cat, ord:n, ...(note ? {note} : {})}; })); return o; }
+
+/* ---------- Helpers ---------- */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const money = n => 'Rs. ' + Number(n).toLocaleString('en-US');
+const icon = (id, cls='ico') => `<svg class="${cls}"><use href="#${id}"/></svg>`;
+const pad = n => String(n).padStart(2,'0');
+const mmss = ms => { const s = Math.max(0, Math.floor(ms/1000)); return pad(Math.floor(s/60)) + ':' + pad(s%60); };
+const hourLabel = h => ((h%12)||12) + (h<12 ? ' AM' : ' PM');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const withTimeout = (p, ms=9000) => Promise.race([p, new Promise((_,rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
+const normCode = s => String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,20);
+const store = {
+  get:k => { try { return localStorage.getItem(k); } catch(e){ return null; } },
+  set:(k,v) => { try { localStorage.setItem(k,v); } catch(e){} },
+  del:k => { try { localStorage.removeItem(k); } catch(e){} }
+};
+async function sha(str){
+  try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,'0')).join(''); }
+  catch(e){ let h = 5381; for (const c of str) h = ((h << 5) + h + c.charCodeAt(0)) | 0; return 'x' + (h >>> 0).toString(16) + str.length; }
+}
+function normWa(v){ // '' = empty, null = invalid, else digits with country code
+  let d = String(v || '').replace(/\D/g,''); if (!d) return '';
+  if (d.startsWith('00')) d = d.slice(2); else if (d.startsWith('0')) d = '92' + d.slice(1);
+  return (d.length >= 10 && d.length <= 15) ? d : null;
+}
+const prettyWa = d => d ? '+' + d : '';
+function catIcon(name){
+  const n = String(name).toLowerCase();
+  if (/pizza/.test(n)) return 'i-pizza';
+  if (/burger|sandwich|wrap|roll/.test(n)) return 'i-burger';
+  if (/chicken|fried|bbq|kebab|karahi|tikka|grill/.test(n)) return 'i-chicken';
+  if (/side|fries|snack|starter|appetizer/.test(n)) return 'i-fries';
+  if (/drink|juice|shake|tea|coffee|beverage|cold|lassi/.test(n)) return 'i-cup';
+  return 'i-plate';
+}
+function toast(msg, type='ok'){
+  const t = document.createElement('div');
+  t.className = 'toast' + (type==='error' ? ' error' : '');
+  t.innerHTML = icon(type==='error' ? 'i-info' : 'i-check') + `<span>${esc(msg)}</span>`;
+  $('#toasts').appendChild(t);
+  setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 360); }, 2600);
+}
+function shake(el){ el.classList.add('err'); el.focus(); setTimeout(() => el.classList.remove('err'), 500); }
+
+/* ---------- Theme ---------- */
+const hex2rgb = h => [1,3,5].map(i => parseInt(h.slice(i,i+2),16));
+const mix = (h,p) => { const m = c => Math.round(c + (255-c)*p); const [r,g,b] = hex2rgb(h); return `rgb(${m(r)},${m(g)},${m(b)})`; };
+function applyTheme(key){
+  const t = THEMES[key] || THEMES.purple, r = document.documentElement.style;
+  r.setProperty('--red', t.a); r.setProperty('--orange', t.b); r.setProperty('--red-dark', t.d);
+  r.setProperty('--rgb', hex2rgb(t.a).join(',')); r.setProperty('--rgb2', hex2rgb(t.b).join(','));
+  r.setProperty('--cream', mix(t.a,.94)); r.setProperty('--cream-2', mix(t.a,.86)); r.setProperty('--line', mix(t.a,.76));
+  r.setProperty('--soft1', mix(t.a,.88)); r.setProperty('--soft2', mix(t.b,.78));
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = t.a;
+}
+const swatchHTML = sel => Object.entries(THEMES).map(([k,t]) =>
+  `<button type="button" class="sw ${k===sel?'on':''}" data-theme="${k}" style="background:linear-gradient(135deg,${t.a},${t.b})">${icon('i-check')}${t.n}</button>`).join('');
+
+/* ---------- Storage adapters ---------- */
+let DB = null, MDB = null, CDB = null, MKEY = '', FB = null, sAuth = null, mAuth = null, cAuth = null, initErr = null, isLocalDemo = false;
+const mBase = () => 'masterbox/' + MKEY + '/shops';
+const MASTER_EMAIL = 'master@zabatech.app';
+const shopEmail = c => c.toLowerCase() + '@shops.zabatech.app';   // one Firebase Auth user per shop
+const shopPw = c => 'zs!' + c + '#zaba';
+const normEp = v => { let d = String(v || '').replace(/\D/g, ''); if (!d) return ''; if (d.startsWith('92') && d.length === 12) d = '0' + d.slice(2); else if (d.length === 10 && d[0] === '3') d = '0' + d; return /^03\d{9}$/.test(d) ? d : null; };  // '' = empty, null = invalid
+const prettyEp = d => d ? d.slice(0, 4) + ' ' + d.slice(4) : '';
+const newPid = () => { const a = new Uint8Array(10); crypto.getRandomValues(a); return [...a].map(x => 'abcdefghjkmnpqrstuvwxyz23456789'[x % 31]).join(''); };
+const custLink = pid => location.origin + location.pathname + '?menu=' + pid;
+function makeLocal(){
+  const KEY = 'zaba_tech_db_v2'; let tree = {}; const subs = new Set();
+  const parts = p => p.split('/').filter(Boolean);
+  const clone = v => v == null ? null : JSON.parse(JSON.stringify(v));
+  const load = () => { try { tree = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){} };
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(tree)); } catch(e){} };
+  const getv = p => { let n = tree; for (const k of parts(p)){ if (n == null || typeof n !== 'object') return null; n = n[k]; } return n === undefined ? null : n; };
+  const setv = (p, v) => { const ks = parts(p); let n = tree; for (let i = 0; i < ks.length-1; i++){ if (typeof n[ks[i]] !== 'object' || n[ks[i]] === null) n[ks[i]] = {}; n = n[ks[i]]; } if (v === null || v === undefined) delete n[ks[ks.length-1]]; else n[ks[ks.length-1]] = clone(v); };
+  const fire = () => subs.forEach(s => { const j = JSON.stringify(getv(s.p)); if (j !== s.last){ s.last = j; try { s.cb(clone(getv(s.p))); } catch(e){} } });
+  load();
+  window.addEventListener('storage', e => { if (e.key === KEY){ load(); fire(); } });
+  return {
+    mode:'local',
+    async get(p){ load(); return clone(getv(p)); },
+    async set(p, v){ load(); setv(p, v); save(); fire(); },
+    async update(p, o){ load(); for (const k in o) setv(p + '/' + k, o[k]); save(); fire(); },
+    async remove(p){ load(); setv(p, null); save(); fire(); },
+    on(p, cb){ const s = {p, cb, last:undefined}; subs.add(s); setTimeout(() => { load(); s.last = JSON.stringify(getv(p)); cb(clone(getv(p))); }, 0); return () => subs.delete(s); },
+    async txn(p, fn){ load(); const cur = clone(getv(p)); const nv = fn(cur); if (nv === undefined) return {committed:false, value:cur}; setv(p, nv); save(); fire(); return {committed:true, value:clone(nv)}; }
+  };
+}
+function makeCloud(F, db){
+  const R = p => F.d.ref(db, p);
+  return {
+    mode:'cloud',
+    async get(p){ return (await F.d.get(R(p))).val(); },
+    async set(p, v){ await F.d.set(R(p), v); },
+    async update(p, o){ const c = {}; for (const k in o) c[k] = o[k] === undefined ? null : o[k]; await F.d.update(R(p), c); },
+    async remove(p){ await F.d.remove(R(p)); },
+    on(p, cb, err){ return F.d.onValue(R(p), s => cb(s.val()), err); },
+    async txn(p, fn){ const r = await F.d.runTransaction(R(p), fn); return {committed:r.committed, value:r.snapshot.val()}; }
+  };
+}
+async function loadFirebase(){
+  if (/PASTE_/.test(firebaseConfig.apiKey + firebaseConfig.appId)) throw new Error('Firebase config incomplete: add apiKey and appId in index.html');
+  const base = 'https://www.gstatic.com/firebasejs/10.14.1/';
+  const [a, au, d] = await withTimeout(Promise.all([import(base + 'firebase-app.js'), import(base + 'firebase-auth.js'), import(base + 'firebase-database.js')]), 12000);
+  const app = a.initializeApp(firebaseConfig);                 // shop session
+  const mApp = a.initializeApp(firebaseConfig, 'master');      // master session (kept separate)
+  const cApp = a.initializeApp(firebaseConfig, 'cust');        // customers (anonymous) never touch shop sessions
+  const F = {a, au, d};
+  sAuth = au.getAuth(app); mAuth = au.getAuth(mApp); cAuth = au.getAuth(cApp);   // auth first, so the database attaches to it
+  DB = makeCloud(F, d.getDatabase(app)); MDB = makeCloud(F, d.getDatabase(mApp)); CDB = makeCloud(F, d.getDatabase(cApp));
+  return F;
+}
+const authReady = a => new Promise(res => { const off = FB.au.onAuthStateChanged(a, u => { off(); res(u); }); });
+/* Turn any Firebase / network error into a clear message */
+function explain(e){
+  const code = String((e && e.code) || ''), msg = String((e && e.message) || e || '');
+  const all = code + ' ' + msg;
+  if (/operation-not-allowed|admin-restricted/i.test(all)) return 'Firebase Authentication is not enabled. In Firebase Console open Authentication > Sign-in method and enable Email/Password (shops and master) and Anonymous (customer ordering).';
+  if (/PERMISSION_DENIED|permission[_ -]denied/i.test(all)) return 'Firebase permission denied. Publish the database rules in project zaba-tech-4736e and make sure you are signed in.';
+  if (/timeout|timed out/i.test(all)) return 'Operation timed out.';
+  if (/too-many-requests/i.test(all)) return 'Too many attempts. Wait a minute and try again.';
+  if (/network-request-failed|network|offline|failed to fetch|disconnected|unavailable/i.test(all)) return 'Database connection failed.';
+  if (/initial|dynamically imported|import/i.test(all) || (e && e.init)) return 'Firebase initialization failed.';
+  return 'Unexpected error' + (code ? ' (' + code + ')' : msg ? ' (' + msg.slice(0, 80) + ')' : '') + '.';
+}
+const authMissing = e => /invalid-credential|user-not-found|wrong-password|invalid-login/.test(String((e && e.code) || ''));
+const initMsg = () => 'Firebase initialization failed.' + (initErr && initErr.message ? ' (' + String(initErr.message).slice(0, 90) + ')' : '') + ' Check your internet connection and reload.';
+const modeText = () => isLocalDemo ? 'LOCAL DEMO · this browser only' : DB ? 'Cloud sync ON' : 'Firebase not connected';
+function paintMode(){
+  const cloud = !!DB && !isLocalDemo;
+  $('#modeLogin').textContent = isLocalDemo ? 'LOCAL DEMO: data is saved in this browser only and is not shared.' : initErr ? initMsg() : '';
+  $('#modeLogin').classList.toggle('bad', !!initErr);
+  const mm = $('#modeMaster'); mm.innerHTML = `<span class="pulse"></span>${modeText()}`; mm.classList.toggle('warn', !cloud);
+  $('#modeBadge').innerHTML = cloud
+    ? '<b>Live</b><span>Synced in real time. Orders sent from the Cashier appear instantly in the Kitchen on every device logged in to this shop.</span>'
+    : isLocalDemo
+      ? '<b>Local demo</b><span>Data is saved in this browser only and is not shared with other devices.</span>'
+      : '<b>Offline</b><span>Firebase is not connected. Reload when you are online.</span>';
+}
+const ready = (async () => {
+  try { MKEY = (await sha('zaba-master:' + MASTER_CODE)).slice(0, 32); } catch(e){}
+  if (/[?&#]local\b/.test(location.search + location.hash)){ isLocalDemo = true; DB = MDB = CDB = makeLocal(); }
+  else { try { FB = await loadFirebase(); } catch(e){ initErr = e; DB = MDB = CDB = null; } }
+  paintMode();
+})();
+
+/* ---------- State ---------- */
+const state = {
+  tab:'cashier', cat:0, cart:{}, type:'table', table:'',
+  shop:null, config:{}, adminOk:false, pinHash:null,
+  menu:[], itemMap:{}, cats:[], orders:[], animateIn:new Set()
+};
+let unsubs = [];
+const P = p => 'shops/' + state.shop.code + '/' + p;
+function screen(n){
+  $('#login').hidden = n !== 'login'; $('#master').hidden = n !== 'master'; $('#shopApp').hidden = n !== 'shop'; $('#cust').hidden = n !== 'cust';
+  document.body.classList.toggle('dark', n === 'shop' && state.tab === 'kitchen');
+  document.body.classList.toggle('on-login', n === 'login'); document.body.classList.toggle('in-shop', n === 'shop'); document.body.classList.toggle('on-master', n === 'master');
+  if (n === 'shop') requestAnimationFrame(moveIndicator);
+}
+
+/* ---------- Tabs ---------- */
+function moveIndicator(){
+  const a = $('.tab.active'), ind = $('#tabInd'); if (!a || !a.offsetWidth) return;
+  ind.style.width = a.offsetWidth + 'px'; ind.style.transform = `translateX(${a.offsetLeft}px)`;
+}
+function switchTab(name){
+  if (name === 'admin' && !state.adminOk){ openPin(); return; }
+  if (state.tab === 'admin' && name !== 'admin'){ state.adminOk = false; $('#adminRoot').innerHTML = ''; $('#adminActions').innerHTML = ''; applyTheme(state.config.theme); }
+  state.tab = name;
+  $$('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+  $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
+  document.body.classList.toggle('dark', name === 'kitchen');
+  moveIndicator(); updateFloating();
+  if (name === 'kitchen') renderKitchen();
+  if (name === 'dashboard') renderDashboard();
+  if (name === 'admin') renderAdmin(true);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+$$('.tab').forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
+window.addEventListener('resize', moveIndicator);
+
+/* ---------- Menu ---------- */
+function onMenuChanged(){
+  state.menu.sort((a,b) => (a.ord||0) - (b.ord||0));
+  state.itemMap = Object.fromEntries(state.menu.map(i => [i.id, i]));
+  state.cats = [...new Set(state.menu.map(i => i.cat))];
+  Object.keys(state.cart).forEach(id => { if (!state.itemMap[id]) delete state.cart[id]; });
+  if (state.cat >= state.cats.length) state.cat = 0;
+  renderCats(); renderMenu(); renderCart();
+  if (state.tab === 'admin') renderAdmin();
+}
+function renderCats(){
+  $('#catTabs').innerHTML = state.cats.map((c,i) => `<button class="cat-btn ${i===state.cat?'active':''}" data-i="${i}">${icon(catIcon(c))}${esc(c)}</button>`).join('');
+}
+function renderMenu(){
+  const cat = state.cats[state.cat];
+  if (!cat){ $('#menuGrid').innerHTML = `<div class="card a-empty" style="grid-column:1/-1">${icon('i-plate')}<b>No menu items yet.</b><br>Open the Admin tab to add your first item.</div>`; return; }
+  $('#menuGrid').innerHTML = state.menu.filter(i => i.cat === cat).map((it,i) => `
+    <button class="menu-card" data-id="${esc(it.id)}" style="animation-delay:${i*50}ms">
+      <span class="m-qty ${state.cart[it.id]?'show':''}">${state.cart[it.id]||''}</span>
+      <span class="m-ico">${icon(catIcon(cat))}</span>
+      <h3>${esc(it.name)}</h3>
+      <span class="m-note">${it.note ? esc(it.note) : '&nbsp;'}</span>
+      <span class="m-price">${money(it.price)}</span>
+      <span class="m-add">${icon('i-plus')}</span>
+    </button>`).join('');
+}
+
+/* ---------- Cashier ---------- */
+function cartEntries(){ return Object.entries(state.cart).filter(([id]) => state.itemMap[id]).map(([id,q]) => ({...state.itemMap[id], qty:q})); }
+function cartTotal(){ return cartEntries().reduce((s,i) => s + i.price*i.qty, 0); }
+function renderCart(){
+  const list = cartEntries();
+  $('#orderList').innerHTML = list.length ? list.map(i => `
+    <div class="o-row">
+      <div><div class="o-name">${esc(i.name)}</div><div class="o-unit">${money(i.price)} each</div></div>
+      <div class="o-sub">${money(i.price*i.qty)}</div>
+      <div class="qty" data-id="${esc(i.id)}"><button data-d="-1" aria-label="Decrease">${icon('i-minus')}</button><span>${i.qty}</span><button data-d="1" aria-label="Increase">${icon('i-plus')}</button></div>
+    </div>`).join('') : `<div class="order-empty">${icon('i-bag')}No items yet.<br>Tap a menu item to begin.</div>`;
+  $('#total').textContent = money(cartTotal());
+  $('#sendBtn').disabled = !list.length;
+  $$('.menu-card').forEach(m => {
+    const q = state.cart[m.dataset.id], b = $('.m-qty', m), was = b.textContent;
+    b.textContent = q || ''; b.classList.toggle('show', !!q);
+    if (q && String(q) !== was){ b.style.animation='none'; void b.offsetWidth; b.style.animation=''; }
+  });
+  const n = list.reduce((s,i) => s + i.qty, 0);
+  $('#cartBarTxt').textContent = n + ' item' + (n===1?'':'s') + ' · ' + money(cartTotal());
+  updateFloating();
+}
+let summaryVisible = false;
+new IntersectionObserver(es => { summaryVisible = es[0].isIntersecting; updateFloating(); }).observe($('#summary'));
+function updateFloating(){
+  const onCash = state.tab === 'cashier' && !$('#shopApp').hidden;
+  $('#cartBar').classList.toggle('show', onCash && cartEntries().length > 0 && !summaryVisible);
+  const wa = $('#waFab'); wa.hidden = !(onCash && state.config.whatsapp);
+  document.body.classList.toggle('has-wa', !wa.hidden);
+}
+$('#cartBar').addEventListener('click', () => $('#summary').scrollIntoView({behavior:'smooth', block:'start'}));
+function setType(t){
+  state.type = t;
+  $$('#seg button').forEach(b => b.classList.toggle('active', b.dataset.type === t));
+  $('#seg').classList.toggle('right', t === 'takeaway');
+  $('#tableField').classList.toggle('hide', t === 'takeaway');
+}
+$('#catTabs').addEventListener('click', e => { const b = e.target.closest('.cat-btn'); if (!b) return; state.cat = +b.dataset.i; renderCats(); renderMenu(); renderCart(); });
+$('#menuGrid').addEventListener('click', e => { const m = e.target.closest('.menu-card'); if (!m) return; state.cart[m.dataset.id] = (state.cart[m.dataset.id]||0) + 1; renderCart(); });
+$('#orderList').addEventListener('click', e => {
+  const b = e.target.closest('button[data-d]'); if (!b) return;
+  const id = b.parentElement.dataset.id; state.cart[id] += +b.dataset.d;
+  if (state.cart[id] <= 0) delete state.cart[id]; renderCart();
+});
+$('#seg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setType(b.dataset.type); });
+$('#tableNo').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g,''); state.table = e.target.value; e.target.classList.remove('err'); });
+function resetForm(){ state.cart = {}; state.table = ''; $('#tableNo').value = ''; setType('table'); renderCart(); }
+$('#clearBtn').addEventListener('click', resetForm);
+$('#sendBtn').addEventListener('click', async () => {
+  if (!cartEntries().length) return;
+  if (state.type === 'table' && !state.table){ shake($('#tableNo')); toast('Enter a table number or choose Takeaway','error'); return; }
+  const btn = $('#sendBtn'); btn.disabled = true;
+  try {
+    const r = await withTimeout(DB.txn(P('meta/seq'), v => (v||0) + 1));
+    const id = r.value;
+    await withTimeout(DB.set(P('orders/o' + id), {
+      id, type:state.type, table:state.table, items:cartEntries().map(i => ({name:i.name, qty:i.qty, price:i.price})),
+      total:cartTotal(), status:'pending', createdAt:Date.now()
+    }));
+    toast('Order sent to kitchen'); resetForm();
+  } catch(err){ toast('Could not send order. ' + explain(err),'error'); btn.disabled = false; }
+});
+$('#waFab').addEventListener('click', e => {
+  e.preventDefault();
+  const num = state.config.whatsapp; if (!num) return;
+  const list = cartEntries();
+  const msg = list.length
+    ? `Hello ${state.config.name}, I would like to order:\n` + list.map(i => `- ${i.qty} x ${i.name} = ${money(i.price*i.qty)}`).join('\n') + `\nTotal: ${money(cartTotal())}`
+    : `Hello ${state.config.name}, I would like to place an order.`;
+  window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+});
+
+/* ---------- Kitchen ---------- */
+const COLS = [
+  {s:'pending', title:'Pending', btn:'Start Preparing', cls:'to-prep'},
+  {s:'preparing', title:'Preparing', btn:'Mark Ready', cls:'to-ready'},
+  {s:'ready', title:'Ready', btn:'Mark Served', cls:'to-serve'}
+];
+const active = () => state.orders.filter(o => o.status !== 'served');
+function updateKCount(){ const n = state.orders.filter(o => o.status === 'pending').length, c = $('#kCount'); c.textContent = n; c.classList.toggle('show', n > 0); }
+function cardHTML(o, col){
+  const badge = o.type === 'takeaway' ? `<span class="badge take">${icon('i-bag')}Takeaway</span>` : `<span class="badge table">${icon('i-table')}Table ${esc(o.table)}</span>`;
+  const pay = o.source === 'customer' ? `<span class="badge pay ${o.pay === 'easypaisa' ? (o.payStatus === 'paid' ? 'paid' : 'unpaid') : 'cash'}">${o.pay === 'easypaisa' ? 'Easypaisa · ' + (o.payStatus === 'paid' ? 'Paid' : 'Unpaid') : 'Online · Cash'}</span>` : '';
+  return `<article class="k-card${state.animateIn.has(o.id) ? ' enter' : ''}" data-id="${o.id}" data-s="${o.status}">
+    <div class="k-top"><span class="k-badges">${badge}${pay}</span><span class="timer" data-t="${o.createdAt}">${icon('i-clock')}<span>00:00</span></span></div>
+    <div class="k-num">ORDER #${pad(o.id)}</div>
+    <ul class="k-items" style="margin-top:8px">${(o.items||[]).map(i => `<li><b>${i.qty}×</b><span>${esc(i.name)}</span></li>`).join('')}</ul>
+    <button class="k-btn ${col.cls}" data-act="${col.s}">${col.btn}</button></article>`;
+}
+function renderKitchen(){
+  const root = $('#kitchenRoot');
+  if (!active().length){
+    root.innerHTML = `<div class="k-empty"><svg viewBox="0 0 140 140" fill="none"><circle cx="70" cy="70" r="62" fill="#242424" stroke="#3a3a3a" stroke-width="2" stroke-dasharray="6 8"/>
+      <path d="M42 70a16 16 0 0 1 8-30 20 20 0 0 1 40 0 16 16 0 0 1 8 30v18H42z" fill="#2E2E2E" stroke="#F77F00" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M42 96h56" stroke="#E63946" stroke-width="4" stroke-linecap="round"/><circle cx="58" cy="78" r="2.5" fill="#F77F00"/><circle cx="82" cy="78" r="2.5" fill="#F77F00"/></svg>
+      <h3>All caught up, chef!</h3><p>No active orders. New orders from the Cashier will appear here.</p></div>`;
+    state.animateIn.clear(); return;
+  }
+  root.innerHTML = `<div class="board">${COLS.map(col => {
+    const list = state.orders.filter(o => o.status === col.s);
+    return `<section class="col" data-s="${col.s}"><div class="col-head"><h3><span class="dot"></span>${col.title}</h3><span class="col-count">${list.length}</span></div>
+      <div class="col-body">${list.length ? list.map(o => cardHTML(o, col)).join('') : '<div class="col-none">No orders</div>'}</div></section>`; }).join('')}</div>`;
+  state.animateIn.clear(); tick();
+}
+$('#kitchenRoot').addEventListener('click', e => {
+  const btn = e.target.closest('.k-btn'); if (!btn) return;
+  const card = btn.closest('.k-card'), o = state.orders.find(x => x.id === +card.dataset.id);
+  if (!o || card.classList.contains('leaving') || card.classList.contains('fade-out')) return;
+  const fail = e => { toast('Update failed. ' + explain(e),'error'); renderKitchen(); };
+  if (o.status === 'ready'){
+    card.classList.add('fade-out');
+    setTimeout(() => DB.update(P('orders/o' + o.id), {status:'served', servedAt:Date.now()}).then(() => toast('Order #' + pad(o.id) + ' served')).catch(fail), 280);
+    return;
+  }
+  card.classList.add('leaving');
+  setTimeout(() => DB.update(P('orders/o' + o.id), o.status === 'pending' ? {status:'preparing', preparingAt:Date.now()} : {status:'ready', readyAt:Date.now()}).catch(fail), 260);
+});
+function tick(){
+  const now = Date.now();
+  $$('.k-card').forEach(c => {
+    const t = +$('.timer', c).dataset.t;
+    $('.timer span', c).textContent = mmss(now - t);
+    c.classList.toggle('urgent', c.dataset.s === 'pending' && now - t > URGENT_AFTER_MS);
+  });
+}
+setInterval(tick, 1000);
+
+/* ---------- Dashboard ---------- */
+function renderDashboard(){
+  const midnight = new Date().setHours(0,0,0,0);
+  const root = $('#dashRoot'), all = state.orders.filter(o => o.createdAt >= midnight), done = all.filter(o => o.status === 'served' && o.readyAt);
+  if (!done.length){
+    root.innerHTML = `<div class="panel empty-dash"><svg viewBox="0 0 130 130" fill="none"><rect x="14" y="20" width="102" height="92" rx="14" style="fill:var(--cream-2)" stroke="var(--red)" stroke-width="3"/>
+      <rect x="32" y="64" width="14" height="32" rx="3" fill="var(--red)"/><rect x="58" y="46" width="14" height="50" rx="3" fill="var(--orange)"/><rect x="84" y="74" width="14" height="22" rx="3" fill="var(--red)" opacity=".6"/>
+      <path d="M26 100h78" stroke="#7A6C5C" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <h3>No completed orders yet</h3><p>Once the kitchen marks orders as served, your stats and chart appear here.</p>
+      ${all.length ? `<p style="margin-top:8px"><b>${all.length}</b> order${all.length>1?'s':''} in progress.</p>` : ''}</div>`;
+    return;
+  }
+  const avg = done.reduce((s,o) => s + (o.readyAt - o.createdAt), 0) / done.length;
+  const per = {}; all.forEach(o => { const h = new Date(o.createdAt).getHours(); per[h] = (per[h]||0) + 1; });
+  const busy = Object.keys(per).reduce((a,b) => per[b] > per[a] ? b : a);
+  const hs = Object.keys(per).map(Number), nowH = new Date().getHours();
+  const start = Math.max(0, Math.min(Math.min(...hs), nowH-5)), end = Math.min(23, Math.max(Math.max(...hs), nowH));
+  const range = []; for (let h = start; h <= end; h++) range.push(h);
+  root.innerHTML = `<div class="stats">
+    <div class="stat"><div class="stat-ico">${icon('i-receipt')}</div><div><small>Total Orders Today</small><strong>${all.length}</strong><em>${done.length} completed</em></div></div>
+    <div class="stat"><div class="stat-ico">${icon('i-clock')}</div><div><small>Avg Preparation Time</small><strong>${mmss(avg)}</strong><em>Pending → Ready</em></div></div>
+    <div class="stat"><div class="stat-ico">${icon('i-trend')}</div><div><small>Busiest Hour</small><strong>${hourLabel(+busy)}</strong><em>${per[busy]} order${per[busy]>1?'s':''}</em></div></div></div>
+    <div class="panel">${chartSVG(range, per)}</div>`;
+}
+function chartSVG(range, per){
+  const W=760, H=340, L=56, R_=20, T=56, B=64, pw=W-L-R_, ph=H-T-B;
+  const maxV = Math.max(...range.map(h => per[h]||0), 1), top = Math.max(4, Math.ceil(maxV/2)*2);
+  const step = pw / range.length, bw = Math.min(54, step*0.6); let g = '';
+  for (let i=0;i<=4;i++){
+    const v = Math.round(top*i/4), y = T + ph - ph*i/4;
+    g += `<line x1="${L}" x2="${W-R_}" y1="${y}" y2="${y}" stroke="var(--line)" ${i?'stroke-dasharray="4 5"':'stroke-width="2"'}/><text x="${L-10}" y="${y+4}" text-anchor="end" font-size="12" fill="#7A6C5C">${v}</text>`;
+  }
+  range.forEach((h,i) => {
+    const v = per[h]||0, bh = ph*v/top, x = L + step*i + (step-bw)/2, y = T + ph - bh;
+    if (v) g += `<rect class="bar" x="${x}" y="${y}" width="${bw}" height="${bh}" rx="8" fill="url(#bg)" style="animation-delay:${i*60}ms"/><text x="${x+bw/2}" y="${y-8}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--red)">${v}</text>`;
+    g += `<text x="${x+bw/2}" y="${T+ph+22}" text-anchor="middle" font-size="12" fill="#7A6C5C">${hourLabel(h)}</text>`;
+  });
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Orders per hour bar chart"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--orange)"/><stop offset="1" style="stop-color:var(--red)"/></linearGradient></defs>
+    <text x="${L}" y="26" font-size="20" font-weight="800" fill="#2A2118">Orders per Hour</text><text x="${L}" y="44" font-size="12" fill="#7A6C5C">Number of orders received, by hour of day</text>${g}
+    <text x="${L+pw/2}" y="${H-12}" text-anchor="middle" font-size="12" font-weight="700" fill="#7A6C5C">Hour of day</text>
+    <text transform="translate(14 ${T+ph/2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="700" fill="#7A6C5C">Orders</text></svg>`;
+}
+
+/* ---------- Admin lock (every admin action re-checks it) ---------- */
+let idleT = null, pinFails = 0, pinBlockUntil = 0, pendingTheme = 'orange';
+const IDLE_MS = 2 * 60 * 1000;
+const hashPin = pin => sha(state.shop.code + ':' + pin);
+const hashOwner = (code, pw) => sha(code + ':owner:' + pw);
+function requireAdmin(){ if (state.adminOk) return true; toast('System is Locked. Unlock first.', 'error'); if (state.tab === 'admin') lockAdmin(); return false; }
+function lockAdmin(msg){
+  state.adminOk = false; clearTimeout(idleT);
+  $('#adminRoot').innerHTML = ''; $('#adminActions').innerHTML = ''; applyTheme(state.config.theme);
+  if (state.tab === 'admin') switchTab('cashier');
+  if (msg) toast(msg);
+}
+function armIdle(){ clearTimeout(idleT); if (state.adminOk) idleT = setTimeout(() => lockAdmin('Admin auto-locked after 2 minutes of inactivity'), IDLE_MS); }
+['pointerdown','keydown'].forEach(ev => document.addEventListener(ev, () => { if (state.adminOk) armIdle(); }, true));
+document.addEventListener('visibilitychange', () => { if (document.hidden && state.adminOk) lockAdmin('Admin locked'); });
+
+const pm = $('#pinModal');
+function openPin(mode){
+  mode = mode || (state.pinHash ? 'unlock' : 'create');
+  pm.dataset.mode = mode;
+  const create = mode === 'create', reset = create && !!state.pinHash;
+  $('#pmTitle').textContent = create ? (reset ? 'Reset Admin PIN' : 'Create an Admin PIN') : 'System is Locked';
+  $('#pmText').textContent = create ? 'Enter your Owner Password, then choose a new PIN (4–8 digits).' : 'Unlock first. Enter the Admin PIN to open the Admin Panel.';
+  $('#pmPassField').hidden = !create; $('#pmLbl').textContent = create ? 'New Admin PIN (4–8 digits)' : 'Admin PIN';
+  $('#pmForgot').hidden = create; $('#pmBtn span').textContent = create ? 'Save PIN & unlock' : 'Unlock';
+  $('#pmInput').value = ''; $('#pmPass').value = ''; $('#pmErr').textContent = '';
+  pm.classList.add('on'); setTimeout(() => (create ? $('#pmPass') : $('#pmInput')).focus(), 60);
+}
+function closePin(){ pm.classList.remove('on'); $('#pmInput').value = ''; $('#pmPass').value = ''; }
+function unlocked(){ state.adminOk = true; closePin(); switchTab('admin'); armIdle(); toast('Admin unlocked'); }
+$('#pmCancel').addEventListener('click', closePin);
+$('#pmForgot').addEventListener('click', () => openPin('create'));
+pm.addEventListener('click', e => { if (e.target === pm) closePin(); });
+$('#pmForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const inp = $('#pmInput'), err = $('#pmErr'), pin = inp.value.trim();
+  if (pm.dataset.mode === 'create'){
+    const ownerH = state.config.ownerHash;
+    if (ownerH && await hashOwner(state.shop.code, $('#pmPass').value) !== ownerH){ err.textContent = 'Wrong Owner Password.'; shake($('#pmPass')); return; }
+    if (!/^\d{4,8}$/.test(pin)){ err.textContent = 'PIN must be 4–8 digits.'; shake(inp); return; }
+    try { const h = await hashPin(pin); await withTimeout(DB.update(P('config'), {adminPin:h})); state.pinHash = h; state.config.adminPin = h; }
+    catch(x){ err.textContent = 'Could not save PIN. ' + explain(x); return; }
+    unlocked(); return;
+  }
+  if (Date.now() < pinBlockUntil){ err.textContent = 'Too many attempts. Wait ' + Math.ceil((pinBlockUntil - Date.now())/1000) + ' seconds.'; return; }
+  if (await hashPin(pin) === state.pinHash){ pinFails = 0; unlocked(); return; }
+  if (++pinFails >= 5){ pinBlockUntil = Date.now() + 30000; pinFails = 0; err.textContent = 'Too many wrong attempts. Try again in 30 seconds.'; }
+  else err.textContent = 'Wrong PIN. Try again.';
+  inp.value = ''; shake(inp);
+});
+
+/* ---------- Admin panel ---------- */
+const newId = () => 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2,5);
+async function saveItem(id, obj){ if (!state.adminOk){ requireAdmin(); throw new Error('locked'); } await withTimeout(DB.update(P('menu/' + id), obj)); }
+async function removeItem(id){ if (!state.adminOk){ requireAdmin(); throw new Error('locked'); } await withTimeout(DB.remove(P('menu/' + id))); }
+const saveFail = err => { if (!err || err.message !== 'locked') toast('Could not save. ' + explain(err),'error'); };
+function adminBusy(){ const a = document.activeElement, root = $('#adminRoot'); return (root.contains(a) && /INPUT|SELECT|TEXTAREA/.test(a.tagName)) || !!$('.a-row.dirty', root); }
+function payListHTML(){
+  const list = state.orders.filter(o => o.source === 'customer' && o.pay === 'easypaisa').sort((a, b) => b.createdAt - a.createdAt);
+  const un = list.filter(o => o.payStatus !== 'paid'), pd = list.filter(o => o.payStatus === 'paid').slice(0, 5);
+  const row = (o, paid) => `<div class="p-row" data-oid="${o.id}"><div class="p-info"><b>Order #${pad(o.id)} · ${money(o.total)}</b><span>${esc((o.customer && o.customer.name) || '')} · ${esc((o.customer && o.customer.phone) || '')}</span></div>${paid ? '<span class="p-ok">Paid</span>' : `<button class="btn-sm" data-pay="${o.id}">${icon('i-check')}Payment received</button>`}</div>`;
+  if (!list.length) return '<div class="a-empty" style="padding:var(--s3)"><b>No Easypaisa orders yet.</b><br>When a customer pays by Easypaisa they send you a screenshot. Check it, then press "Payment received" here.</div>';
+  return (un.length ? un.map(o => row(o, false)).join('') : '<div class="mini" style="margin-bottom:8px">No unpaid Easypaisa orders.</div>') + (pd.length ? '<div class="a-cat" style="margin-top:12px">Recently paid</div>' + pd.map(o => row(o, true)).join('') : '');
+}
+function renderAdmin(force){
+  if (!state.shop) return;
+  if (!force && adminBusy()) return;
+  const root = $('#adminRoot'), acts = $('#adminActions');
+  if (!state.adminOk){ root.innerHTML = ''; acts.innerHTML = ''; return; }
+  acts.innerHTML = `<button class="btn-sm neutral" data-act="lock">${icon('i-lock')}Lock</button>`;
+  const c = state.config;
+  if (force) pendingTheme = THEMES[c.theme] ? c.theme : 'orange';
+  const groups = state.cats.map(cat => `<div class="a-cat">${icon(catIcon(cat))}${esc(cat)}</div>` + state.menu.filter(i => i.cat === cat).map(i => `
+      <div class="a-row" data-id="${esc(i.id)}">
+        <input class="inp a-name" value="${esc(i.name)}" maxlength="60" aria-label="Item name">
+        <div class="price-wrap"><span>Rs.</span><input class="inp a-price" type="number" min="1" step="1" inputmode="numeric" value="${esc(i.price)}" aria-label="Price"></div>
+        <div class="a-act"><button class="btn-sm" data-act="save">${icon('i-check')}Save</button><button class="btn-sm danger" data-act="del" aria-label="Delete item">${icon('i-trash')}</button></div>
+      </div>`).join('')).join('');
+  root.innerHTML = `<div class="admin-grid">
+    <div class="card"><h3>${icon('i-receipt')}Menu items <small>${state.menu.length} item${state.menu.length===1?'':'s'}</small></h3>
+      ${groups || `<div class="a-empty">${icon('i-plate')}<b>No items yet.</b><br>Add your first item with the form, or start with a ready-made sample menu.<div style="margin-top:12px"><button class="btn-sm" data-act="sample">${icon('i-plus')}Add sample menu</button></div></div>`}
+    </div>
+    <div>
+      <div class="card"><h3>${icon('i-plus')}Add new item</h3>
+        <form id="addForm" autocomplete="off">
+          <div class="field"><label for="addName">Item name</label><input id="addName" class="inp" maxlength="60" placeholder="e.g. Club Sandwich"></div>
+          <div class="field"><label for="addPrice">Price (Rs.)</label><input id="addPrice" class="inp" type="number" min="1" step="1" inputmode="numeric" placeholder="e.g. 450"></div>
+          <div class="field"><label for="addCat">Category</label><input id="addCat" class="inp" list="catList" maxlength="30" placeholder="Pick or type a new category" value="${esc(state.cats[state.cat] || '')}">
+            <datalist id="catList">${state.cats.map(x => `<option value="${esc(x)}">`).join('')}</datalist></div>
+          <button class="btn-send" type="submit">${icon('i-plus')}Add to menu</button>
+        </form></div>
+      <div class="card" id="payCard"><h3>${icon('i-tag')}Easypaisa payments</h3>
+        <form id="payForm" autocomplete="off">
+          <div class="field"><label for="setEp">Easypaisa number</label><input id="setEp" class="inp" inputmode="tel" maxlength="16" placeholder="e.g. 03001234567" value="${esc(prettyEp(c.easypaisa))}"><div class="mini">Customers see this number when they pay by Easypaisa. It can be changed only here, in the Admin page. Leave empty to hide Easypaisa.</div></div>
+          <div class="field"><label for="setEpName">Account name (optional)</label><input id="setEpName" class="inp" maxlength="40" placeholder="Name on the Easypaisa account" value="${esc(c.easypaisaName || '')}"></div>
+          <label class="switch"><input type="checkbox" id="setOpen" ${c.acceptOrders === false ? '' : 'checked'}>Accept customer orders from my online menu</label>
+          <button class="btn-send" type="submit" style="margin-top:var(--s3)">${icon('i-check')}Save payment settings</button>
+        </form>
+        <div class="field" style="margin-top:var(--s4)"><label for="custLinkIn">Customer menu link</label>
+          <div class="link-row"><input id="custLinkIn" class="inp" readonly value="${c.pubId ? esc(custLink(c.pubId)) : 'Preparing your link…'}"><button class="btn-sm" type="button" data-copylink ${c.pubId ? '' : 'disabled'}>${icon('i-copy')}Copy</button></div>
+          <div class="mini">Share this link with customers. It does not reveal your Shop Code.</div></div>
+      </div>
+      <div class="card"><h3>${icon('i-receipt')}Customer payments <small>manual check</small></h3>${payListHTML()}</div>
+      <div class="card"><h3>${icon('i-store')}Shop settings</h3>
+        <div class="field"><label for="setCode">Shop Code</label><input id="setCode" class="inp" readonly value="${esc(state.shop.code)}" style="letter-spacing:2px"><div class="mini">Share this code only with your staff.</div></div>
+        <form id="setForm" autocomplete="off">
+          <div class="field"><label for="setName">Shop Name</label><input id="setName" class="inp" maxlength="40" value="${esc(c.name)}"></div>
+          <div class="field"><label for="setPass">Shop Password</label><input id="setPass" class="inp" type="password" maxlength="30" autocomplete="new-password" placeholder="Leave empty to keep the current password"><div class="mini">Used to reset your Admin PIN. The ZABA tech team can also see it if you forget it.</div></div>
+          <div class="field"><label for="setWa">WhatsApp Number</label><input id="setWa" class="inp" inputmode="tel" placeholder="e.g. 03001234567" value="${esc(prettyWa(c.whatsapp))}"><div class="mini">Leave empty to hide the WhatsApp Order button.</div></div>
+          <div class="field"><label>Color Theme</label><div class="swatches" id="swatches">${swatchHTML(pendingTheme)}</div></div>
+          <div class="field"><label for="setOffer">Offer Banner</label><input id="setOffer" class="inp" maxlength="80" placeholder="e.g. 20% OFF Today" value="${esc(c.offerText || '')}">
+            <label class="switch"><input type="checkbox" id="setOfferOn" ${c.offerOn ? 'checked' : ''}>Show banner on my shop (ON / OFF)</label></div>
+          <button class="btn-send" type="submit">${icon('i-check')}Save settings</button>
+        </form>
+        <form id="newPinForm" autocomplete="off" style="margin-top:var(--s4)">
+          <div class="field"><label for="newPin">Change Admin PIN (4–8 digits)</label><input id="newPin" class="inp" type="password" inputmode="numeric" maxlength="8" placeholder="New PIN"></div>
+          <button class="btn-sm neutral" type="submit" style="width:100%">${icon('i-lock')}Update PIN</button>
+        </form>
+      </div>
+    </div></div>`;
+}
+const adminRoot = $('#adminRoot');
+adminRoot.addEventListener('click', e => {
+  const sw = e.target.closest('.sw'); if (!sw) return;
+  pendingTheme = sw.dataset.theme; applyTheme(pendingTheme);
+  $$('#swatches .sw').forEach(b => b.classList.toggle('on', b.dataset.theme === pendingTheme));
+});
+adminRoot.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!requireAdmin()) return;
+  const id = e.target.id;
+  try {
+    if (id === 'addForm'){
+      const name = $('#addName').value.trim(), price = Math.round(Number($('#addPrice').value)), cat = $('#addCat').value.trim();
+      if (!name){ shake($('#addName')); toast('Enter an item name','error'); return; }
+      if (!(price > 0)){ shake($('#addPrice')); toast('Enter a valid price','error'); return; }
+      if (!cat){ shake($('#addCat')); toast('Enter a category','error'); return; }
+      await saveItem(newId(), {name, price, cat, ord:Date.now()});
+      document.activeElement.blur(); renderAdmin(true); toast(name + ' added to menu');
+    } else if (id === 'setForm'){
+      const name = $('#setName').value.trim(), pass = $('#setPass').value, wa = normWa($('#setWa').value), offer = $('#setOffer').value.trim(), offerOn = $('#setOfferOn').checked && !!offer;
+      if (name.length < 2){ shake($('#setName')); toast('Enter the shop name','error'); return; }
+      if (pass && pass.length < 4){ shake($('#setPass')); toast('Password must be at least 4 characters','error'); return; }
+      if (wa === null){ shake($('#setWa')); toast('Enter a valid WhatsApp number','error'); return; }
+      const code = state.shop.code, now = Date.now();
+      // Master record first: if this fails nothing changes, so Master and shop never disagree
+      const mp = {code, name, whatsapp:wa, theme:pendingTheme, updatedAt:now}; if (pass) mp.ownerPass = pass;
+      await withTimeout(DB.update(mBase() + '/' + code, mp));
+      const cp = {name, whatsapp:wa || null, theme:pendingTheme, offerText:offer || null, offerOn}; if (pass) cp.ownerHash = await hashOwner(code, pass);
+      await withTimeout(DB.update(P('config'), cp));
+      $('#setPass').value = ''; document.activeElement.blur(); toast('Settings saved');
+    } else if (id === 'payForm'){
+      const ep = normEp($('#setEp').value), nm = $('#setEpName').value.trim().slice(0, 40), open = $('#setOpen').checked;
+      if (ep === null){ shake($('#setEp')); toast('Enter a valid Easypaisa number, like 03001234567','error'); return; }
+      await withTimeout(DB.update(P('config'), {easypaisa:ep || null, easypaisaName:nm || null, acceptOrders:open}));
+      document.activeElement.blur(); toast(ep ? 'Easypaisa number saved' : 'Easypaisa removed');
+    } else if (id === 'newPinForm'){
+      const inp = $('#newPin'), pin = inp.value.trim();
+      if (!/^\d{4,8}$/.test(pin)){ shake(inp); toast('PIN must be 4–8 digits','error'); return; }
+      const h = await hashPin(pin); await withTimeout(DB.update(P('config'), {adminPin:h})); state.pinHash = h; inp.value = ''; toast('Admin PIN updated');
+    }
+  } catch(err){ saveFail(err); }
+});
+adminRoot.addEventListener('click', async e => {
+  const cp = e.target.closest('[data-copylink]');
+  if (cp){ try { await navigator.clipboard.writeText($('#custLinkIn').value); toast('Link copied'); } catch(x){ $('#custLinkIn').select(); toast('Select and copy the link','error'); } return; }
+  const b = e.target.closest('[data-pay]'); if (!b) return;
+  if (!requireAdmin()) return;
+  if (!b.classList.contains('confirm')){
+    b.classList.add('confirm'); b.innerHTML = icon('i-check') + 'Tap again to confirm';
+    setTimeout(() => { if (b.isConnected){ b.classList.remove('confirm'); b.innerHTML = icon('i-check') + 'Payment received'; } }, 3500); return;
+  }
+  b.disabled = true;
+  try { await markPaid(Number(b.dataset.pay)); toast('Payment marked as received'); } catch(err){ b.disabled = false; saveFail(err); }
+});
+async function markPaid(id){
+  if (!state.adminOk){ requireAdmin(); throw new Error('locked'); }
+  const o = state.orders.find(x => x.id === id); if (!o || o.payStatus === 'paid') return;   // never record a payment twice
+  const now = Date.now();
+  if (o.pid && o.inboxKey) await withTimeout(DB.update('inbox/' + o.pid + '/' + o.inboxKey, {payStatus:'paid', paidAt:now}));
+  await withTimeout(DB.update(P('orders/o' + id), {payStatus:'paid', paidAt:now}));
+}
+adminRoot.addEventListener('input', e => { const row = e.target.closest('.a-row'); if (row) row.classList.add('dirty'); });
+document.addEventListener('click', async e => {
+  if (e.target.closest('[data-act=lock]')){ lockAdmin('System locked'); return; }
+  const sample = e.target.closest('#adminRoot [data-act=sample]');
+  if (sample){ if (!requireAdmin()) return; try { await withTimeout(DB.update(P('menu'), sampleMenuObj())); toast('Sample menu added'); } catch(err){ saveFail(err); } return; }
+  const btn = e.target.closest('#adminRoot .a-row [data-act]'); if (!btn) return;
+  if (!requireAdmin()) return;
+  const row = btn.closest('.a-row'), id = row.dataset.id;
+  try {
+    if (btn.dataset.act === 'save'){
+      const name = $('.a-name', row).value.trim(), price = Math.round(Number($('.a-price', row).value));
+      if (!name){ shake($('.a-name', row)); return; }
+      if (!(price > 0)){ shake($('.a-price', row)); toast('Enter a valid price','error'); return; }
+      await saveItem(id, {name, price}); row.classList.remove('dirty'); document.activeElement.blur(); renderAdmin(true); toast('Saved: ' + name);
+    } else if (btn.dataset.act === 'del'){
+      if (!btn.classList.contains('confirm')){
+        btn.classList.add('confirm'); btn.innerHTML = icon('i-trash') + 'Sure?';
+        setTimeout(() => { if (btn.isConnected){ btn.classList.remove('confirm'); btn.innerHTML = icon('i-trash'); } }, 3000); return;
+      }
+      await removeItem(id); row.classList.remove('dirty'); renderAdmin(true); toast('Item deleted');
+    }
+  } catch(err){ saveFail(err); }
+});
+
+/* ---------- Customer ordering: public menu mirror + inbox import ---------- */
+let pubTimer = null, pubLast = '', pubEnsured = false, inboxUnsub = null, inboxPid = '', inboxTimer = null;
+const importing = new Set(), DEV = Math.random().toString(36).slice(2, 8);
+function publicDoc(){
+  const c = state.config, menu = {};
+  state.menu.forEach(i => { menu[i.id] = {name:i.name, price:i.price, cat:i.cat, ord:i.ord || 0, note:i.note || null}; });
+  return {name:c.name || '', theme:c.theme || 'orange', offerText:(c.offerOn && c.offerText) ? c.offerText : null, whatsapp:c.whatsapp || null,
+          easypaisa:c.easypaisa || null, easypaisaName:c.easypaisaName || null, open:c.acceptOrders !== false, menu};
+}
+function schedulePublish(){
+  clearTimeout(pubTimer);
+  if (!state.shop || !state.config.pubId || !state.menuLoaded) return;
+  pubTimer = setTimeout(async () => {
+    try { const d = publicDoc(), j = JSON.stringify(d); if (j === pubLast) return; await withTimeout(DB.set('public/' + state.config.pubId, {...d, updatedAt:Date.now()})); pubLast = j; }
+    catch(e){ console.warn('[zaba] public menu sync failed:', e && (e.code || e.message)); }
+  }, 1200);
+}
+async function ensurePub(){
+  if (pubEnsured || !state.shop || state.config.pubId) return; pubEnsured = true;
+  const pid = newPid();
+  try {
+    await withTimeout(DB.set('pubmap/' + pid, state.shop.code));
+    await withTimeout(DB.txn(P('config/pubId'), cur => cur || pid));
+    await withTimeout(DB.update(P('config'), {acceptOrders:state.config.acceptOrders === false ? false : true}));
+  } catch(e){ pubEnsured = false; console.warn('[zaba] could not create public link:', e && (e.code || e.message)); }
+}
+const needsImport = o => o && !o.rejected && !(o.imported && o.imported.orderId) && (!o.imported || Date.now() - (o.imported.at || 0) > 60000);
+function sweepInbox(){
+  if (!state.shop || !state.config.pubId || !state.menuLoaded) return;
+  Object.entries(state.inbox || {}).forEach(([oid, o]) => { if (needsImport(o) && !importing.has(oid)) importInbox(state.config.pubId, oid, o); });
+}
+async function importInbox(pid, oid, o){
+  importing.add(oid);
+  const path = 'inbox/' + pid + '/' + oid;
+  try {
+    const claim = await withTimeout(DB.txn(path + '/imported', cur => (cur && (cur.orderId || Date.now() - (cur.at || 0) < 60000)) ? undefined : {at:Date.now(), by:DEV}));
+    if (!claim.committed) return;                         // another device is importing / already imported it: no duplicate order
+    const lines = Object.values(o.items || {}).map(x => { const m = state.itemMap[x && x.id], q = Math.max(0, Math.min(50, Math.floor(Number(x && x.qty) || 0))); return m && q ? {name:m.name, qty:q, price:m.price} : null; }).filter(Boolean);
+    if (!lines.length){ await DB.update(path, {rejected:'no valid items', imported:null}); return; }
+    const total = lines.reduce((t, i) => t + i.price * i.qty, 0);   // price always comes from the shop's own menu, never from the customer
+    const r = await withTimeout(DB.txn(P('meta/seq'), v => (v || 0) + 1)), id = r.value;
+    await withTimeout(DB.set(P('orders/o' + id), {
+      id, type:o.type === 'table' ? 'table' : 'takeaway', table:String(o.table || '').replace(/\D/g, '').slice(0, 3), items:lines, total,
+      status:'pending', createdAt:Date.now(), source:'customer', pid, inboxKey:oid, pay:o.pay === 'easypaisa' ? 'easypaisa' : 'cash', payStatus:'unpaid',
+      customer:{name:String(o.name || '').slice(0, 40), phone:String(o.phone || '').slice(0, 20)}
+    }));
+    await withTimeout(DB.update(path, {imported:{orderId:id, at:Date.now()}, shopTotal:total}));
+    toast('New online order #' + pad(id));
+  } catch(e){ console.warn('[zaba] import failed:', e && (e.code || e.message)); }
+  finally { importing.delete(oid); }
+}
+function startInbox(){
+  const pid = state.config.pubId; if (!pid || inboxPid === pid) return;
+  if (inboxUnsub) inboxUnsub(); inboxPid = pid;
+  inboxUnsub = DB.on('inbox/' + pid, v => { state.inbox = v || {}; sweepInbox(); }, e => console.warn('[zaba] inbox:', e && (e.code || e.message)));
+  clearInterval(inboxTimer); inboxTimer = setInterval(sweepInbox, 30000);
+}
+function stopInbox(){ if (inboxUnsub) inboxUnsub(); inboxUnsub = null; inboxPid = ''; clearInterval(inboxTimer); clearTimeout(pubTimer); pubEnsured = false; pubLast = ''; state.inbox = {}; }
+
+/* ---------- Shop session ---------- */
+function paintShop(){
+  const c = state.config, name = c.name || state.shop.code;
+  $('#shopName').textContent = name; document.title = name + ' | ZABA tech';
+  applyTheme(state.tab === 'admin' && state.adminOk ? pendingTheme : c.theme);
+  const bar = $('#offerBar'), show = !!(c.offerOn && c.offerText);
+  bar.hidden = !show; $('#offerText').textContent = show ? c.offerText : '';
+  updateFloating();
+}
+function enterShop(code, cfg){
+  state.shop = {code}; state.config = cfg || {}; state.adminOk = false; state.pinHash = (cfg && cfg.adminPin) || null;
+  state.orders = []; state.menu = []; state.menuLoaded = false; state.inbox = {}; stopInbox(); state.cart = {}; state.cat = 0; state.animateIn.clear(); state.tab = 'cashier';
+  $$('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === 'cashier'));
+  $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-cashier'));
+  paintShop(); updateKCount(); onMenuChanged(); resetForm(); subscribe();
+  screen('shop'); window.scrollTo(0, 0);
+}
+function subscribe(){
+  let first = true;
+  unsubs.push(DB.on(P('config'), c => {
+    if (!c){ toast('This shop is no longer available','error'); logout(); return; }
+    state.config = c; state.pinHash = c.adminPin || null; paintShop();
+    if (state.tab === 'admin' && state.adminOk) renderAdmin();
+    if (c.pubId){ startInbox(); schedulePublish(); } else ensurePub();
+  }));
+  unsubs.push(DB.on(P('menu'), m => { state.menu = Object.entries(m || {}).map(([id, v]) => ({id, ...v})); state.menuLoaded = true; onMenuChanged(); schedulePublish(); sweepInbox(); }, e => toast(explain(e),'error')));
+  unsubs.push(DB.on(P('orders'), o => {
+    const prev = Object.fromEntries(state.orders.map(x => [x.id, x.status]));
+    state.orders = Object.values(o || {}).sort((a,b) => a.createdAt - b.createdAt);
+    if (!first) state.orders.forEach(x => { if (prev[x.id] !== x.status) state.animateIn.add(x.id); });
+    else if (state.tab === 'kitchen') state.orders.forEach(x => state.animateIn.add(x.id));
+    first = false; updateKCount();
+    if (state.tab === 'kitchen') renderKitchen();
+    if (state.tab === 'dashboard') renderDashboard();
+    if (state.tab === 'admin' && state.adminOk) renderAdmin();
+  }, e => toast(explain(e),'error')));
+}
+function logout(){
+  unsubs.forEach(u => { try { u(); } catch(e){} }); unsubs = [];
+  store.del('zaba_last'); clearTimeout(idleT); stopInbox();
+  if (FB && sAuth) FB.au.signOut(sAuth).catch(() => {});
+  state.shop = null; state.config = {}; state.adminOk = false; state.orders = []; state.menu = []; state.cart = {}; state.tab = 'cashier';
+  applyTheme('purple'); document.title = 'ZABA tech'; $('#offerBar').hidden = true; $('#waFab').hidden = true; $('#cartBar').classList.remove('show');
+  $('#adminRoot').innerHTML = ''; $('#shopInput').value = ''; setLoginErr('');
+  screen('login'); setTimeout(() => $('#shopInput').focus(), 150);
+}
+$('#logoutBtn').addEventListener('click', logout);
+
+/* ---------- Login: Shop Code only ---------- */
+function setLoginErr(msg){ $('#loginErr').textContent = msg; }
+function setBusy(b){ $('#loginBtn').disabled = b; $('#loginBtn span').textContent = b ? 'Opening…' : 'Open shop'; }
+async function tryLogin(code, silent){
+  if (!silent){ setLoginErr(''); setBusy(true); }
+  const notFound = () => { if (!silent){ setLoginErr('Shop code not found. Check the code and try again.'); shake($('#shopInput')); } return false; };
+  try {
+    await ready;
+    if (!DB){ if (!silent) setLoginErr(initMsg()); return false; }
+    if (!isLocalDemo){
+      try { await withTimeout(FB.au.signInWithEmailAndPassword(sAuth, shopEmail(code), shopPw(code)), 12000); }
+      catch(e){ if (authMissing(e)) return notFound(); throw e; }
+    }
+    const cfg = await withTimeout(DB.get('shops/' + code + '/config'));
+    if (!cfg){ if (FB && sAuth) FB.au.signOut(sAuth).catch(() => {}); return notFound(); }
+    store.set('zaba_last', code); enterShop(code, cfg); return true;
+  } catch(err){ if (!silent) setLoginErr(explain(err)); return false; }
+  finally { if (!silent) setBusy(false); }
+}
+$('#loginForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const code = normCode($('#shopInput').value); $('#shopInput').value = code;
+  if (code.length < 4){ setLoginErr('Enter your Shop Code (at least 4 characters).'); shake($('#shopInput')); return; }
+  tryLogin(code);
+});
+$('#shopInput').addEventListener('input', e => { e.target.value = normCode(e.target.value); });
+
+/* =====================================================================
+   MASTER DASHBOARD (opens only with ?master=<MASTER_CODE>)
+   ===================================================================== */
+let mShops = [], mHealth = {}, mChecked = {}, mUnsub = null, mTimer = null, mNew = '', cTheme = 'blue';
+async function masterSessionOk(){
+  if (isLocalDemo) return store.get('zaba_master_ok') === await sha('master-ok:' + MASTER_CODE);
+  return !!(mAuth && mAuth.currentUser && mAuth.currentUser.email === MASTER_EMAIL);
+}
+function gateMsg(t){ $('#mGateErr').textContent = t || ''; }
+function gateBusy(b){ $('#mGateBtn').disabled = b; $('#mFirst').disabled = b; }
+async function startMaster(){
+  applyTheme('purple'); document.title = 'ZABA tech | Master';
+  screen('master'); await ready; paintMode();
+  if (!MDB){ $('#mGate').classList.add('on'); gateMsg(initMsg()); $('#mGateForm').hidden = true; return; }
+  if (!isLocalDemo) await authReady(mAuth);        // restores the saved master session (asked only once)
+  if (!(await masterSessionOk())){
+    $('#mGate').classList.add('on'); setTimeout(() => $('#mGateInput').focus(), 80);
+    return;
+  }
+  openMaster();
+}
+$('#mGateForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const inp = $('#mGateInput'), pw = inp.value; gateMsg(''); $('#mFirst').hidden = true;
+  if (!pw) return;
+  if (isLocalDemo){
+    if (pw !== MASTER_CODE){ gateMsg('Wrong Master Owner Code.'); inp.value = ''; shake(inp); return; }
+    store.set('zaba_master_ok', await sha('master-ok:' + MASTER_CODE));
+    $('#mGate').classList.remove('on'); inp.value = ''; openMaster(); return;
+  }
+  gateBusy(true);
+  try {
+    await withTimeout(FB.au.signInWithEmailAndPassword(mAuth, MASTER_EMAIL, pw), 12000);
+    $('#mGate').classList.remove('on'); inp.value = ''; openMaster();
+  } catch(x){
+    if (authMissing(x)){ gateMsg('Wrong Master Owner Code. If this is the very first time, create the master account below.'); $('#mFirst').hidden = false; shake(inp); }
+    else gateMsg(explain(x));
+  } finally { gateBusy(false); }
+});
+/* First-time setup: creates the single master account (do this right after deploying) */
+$('#mFirst').addEventListener('click', async () => {
+  const inp = $('#mGateInput'), pw = inp.value; gateMsg('');
+  if (pw.length < 8){ gateMsg('Master code must be at least 8 characters.'); shake(inp); return; }
+  if (pw === MASTER_CODE){ gateMsg('Choose a master code different from the one in the link. The link is visible in the page source.'); shake(inp); return; }
+  gateBusy(true);
+  try {
+    await withTimeout(FB.au.createUserWithEmailAndPassword(mAuth, MASTER_EMAIL, pw), 12000);
+    $('#mGate').classList.remove('on'); inp.value = ''; $('#mFirst').hidden = true; toast('Master account created'); openMaster();
+  } catch(x){
+    gateMsg(x && x.code === 'auth/email-already-in-use' ? 'The master account already exists, so the code you typed is wrong.' : explain(x));
+  } finally { gateBusy(false); }
+});
+function openMaster(){
+  if (mUnsub) mUnsub();
+  mUnsub = MDB.on(mBase(), v => {
+    mShops = Object.entries(v || {}).map(([code, r]) => ({...r, code}));
+    renderMaster(); scheduleChecks();
+  }, e => toast(explain(e),'error'));
+}
+async function checkShop(rec){
+  let cfg;
+  try { cfg = await withTimeout(MDB.get('shops/' + rec.code + '/config')); } catch(e){ return ['Cannot read this shop\'s data']; }
+  if (!cfg) return ['Shop data is missing'];
+  const r = [];
+  if ((cfg.name || '') !== (rec.name || '')) r.push('Shop name does not match the shop');
+  if ((cfg.whatsapp || '') !== (rec.whatsapp || '')) r.push('WhatsApp number does not match the shop');
+  if (!THEMES[cfg.theme]) r.push('Invalid color theme');
+  if (!rec.ownerPass) r.push('Owner password is missing here');
+  if (!cfg.ownerHash) r.push('Owner password is not set in the shop');
+  else if (rec.ownerPass && await hashOwner(rec.code, rec.ownerPass) !== cfg.ownerHash) r.push('Password does not match the shop');
+  return r;
+}
+function scheduleChecks(all){
+  clearTimeout(mTimer);
+  mTimer = setTimeout(async () => {
+    const todo = mShops.filter(s => all || mChecked[s.code] !== (s.updatedAt || 0) + ':' + (s.name || ''));
+    await Promise.all(todo.map(async s => { mHealth[s.code] = await checkShop(s); mChecked[s.code] = (s.updatedAt || 0) + ':' + (s.name || ''); }));
+    renderMaster();
+  }, 1200);
+}
+function renderMaster(){
+  const q = $('#mSearch').value.trim().toLowerCase();
+  const bad = s => (mHealth[s.code] || []).length > 0;
+  $('#stTotal').textContent = mShops.length; $('#stBad').textContent = mShops.filter(bad).length; $('#stOk').textContent = mShops.length - mShops.filter(bad).length;
+  const list = mShops.filter(s => !q || [s.name, s.code, prettyWa(s.whatsapp)].join(' ').toLowerCase().includes(q)).sort((a,b) => (b.createdAt||0) - (a.createdAt||0));
+  $('#mGrid').innerHTML = list.length ? list.map((s,i) => {
+    const t = THEMES[s.theme] || THEMES.orange, errs = mHealth[s.code] || [];
+    return `<article class="m-card ${errs.length ? 'err' : ''} ${s.code === mNew ? 'new' : ''}" style="--c:${t.a};animation-delay:${Math.min(i,12)*40}ms">
+      <div class="m-top"><h3>${esc(s.name || s.code)}</h3><span class="m-state">${errs.length ? 'Needs attention' : 'Live'}</span></div>
+      <dl>
+        <div class="m-row"><dt>Shop Code</dt><dd><code>${esc(s.code)}</code><button class="copy" data-copy="${esc(s.code)}" aria-label="Copy code">${icon('i-copy')}</button></dd></div>
+        <div class="m-row"><dt>Owner Password</dt><dd>${s.ownerPass ? `<code>${esc(s.ownerPass)}</code><button class="copy" data-copy="${esc(s.ownerPass)}" aria-label="Copy password">${icon('i-copy')}</button>` : '<span class="none">Not set</span>'}</dd></div>
+        <div class="m-row"><dt>WhatsApp</dt><dd>${s.whatsapp ? `<code>${esc(prettyWa(s.whatsapp))}</code><button class="copy" data-copy="${esc(prettyWa(s.whatsapp))}" aria-label="Copy number">${icon('i-copy')}</button>` : '<span class="none">Not added</span>'}</dd></div>
+      </dl>
+      ${errs.length ? `<div class="m-err">${errs.map(x => '⚠ ' + esc(x)).join('<br>')}</div>` : ''}
+      <div class="m-foot"><span>${t.n} theme</span><span>${s.createdAt ? 'Created ' + new Date(s.createdAt).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}) : ''}</span></div>
+    </article>`; }).join('')
+    : `<div class="m-empty"><h3>${mShops.length ? 'No shops match your search' : 'No shops yet'}</h3>${mShops.length ? 'Try a different name, code or number.' : 'Tap <b>Create New Store</b> to add your first shop.'}</div>`;
+}
+$('#mSearch').addEventListener('input', renderMaster);
+$('#mRefresh').addEventListener('click', () => { mHealth = {}; mChecked = {}; scheduleChecks(true); toast('Checking all shops…'); });
+document.addEventListener('click', async e => {
+  const c = e.target.closest('[data-copy]'); if (!c) return;
+  try { await navigator.clipboard.writeText(c.dataset.copy); toast('Copied'); } catch(err){ toast('Copy not supported here. Select and copy manually.','error'); }
+});
+
+/* Create new store (no extra owner-code prompt: the gate already verified this device once) */
+const cm = $('#mCreate');
+$('#mNew').addEventListener('click', async () => {
+  if (!(await masterSessionOk())) return;
+  cTheme = 'blue'; $('#cSwatches').innerHTML = swatchHTML(cTheme);
+  ['cName','cCode','cPass','cWa','cOffer'].forEach(i => { $('#' + i).value = ''; }); $('#cErr').textContent = '';
+  cm.classList.add('on'); setTimeout(() => $('#cName').focus(), 80);
+});
+$('#cCancel').addEventListener('click', () => cm.classList.remove('on'));
+cm.addEventListener('click', e => { if (e.target === cm) cm.classList.remove('on'); });
+$('#cSwatches').addEventListener('click', e => {
+  const sw = e.target.closest('.sw'); if (!sw) return;
+  cTheme = sw.dataset.theme; $$('#cSwatches .sw').forEach(b => b.classList.toggle('on', b.dataset.theme === cTheme));
+});
+$('#cCode').addEventListener('input', e => { e.target.value = normCode(e.target.value); });
+$('#createForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const err = $('#cErr'), btn = $('#cBtn'); err.textContent = '';
+  const name = $('#cName').value.trim(), code = normCode($('#cCode').value), pass = $('#cPass').value, wa = normWa($('#cWa').value), offer = $('#cOffer').value.trim();
+  if (name.length < 2){ err.textContent = 'Enter the shop name.'; shake($('#cName')); return; }
+  if (code.length < 4){ err.textContent = 'Shop code needs at least 4 letters or numbers.'; shake($('#cCode')); return; }
+  if (pass.length < 4){ err.textContent = 'Owner password needs at least 4 characters.'; shake($('#cPass')); return; }
+  if (wa === null){ err.textContent = 'WhatsApp number looks wrong. Fix it or leave it empty.'; shake($('#cWa')); return; }
+  btn.disabled = true; $('span', btn).textContent = 'Creating…';
+  try {
+    await createStore({name, code, pass, wa, offer, theme:cTheme});
+    mNew = code; cm.classList.remove('on'); toast('Store created: ' + name); setTimeout(() => { mNew = ''; }, 1500);
+  } catch(x){
+    err.textContent = x && x.msg ? x.msg : explain(x);
+    if (x && x.dup) shake($('#cCode'));
+  } finally { btn.disabled = false; $('span', btn).textContent = 'Create store'; }
+});
+
+/* The store is created in 3 steps (auth user, shop data, master record) and is fully rolled back if any step fails */
+const uerr = (msg, extra) => Object.assign(new Error(msg), {msg}, extra || {});
+async function createStore({name, code, pass, wa, offer, theme}){
+  if (!MDB) throw uerr(initMsg());
+  if (!(await masterSessionOk())) throw uerr('Master session expired. Reload the master link and enter the Master Owner Code.');
+  const now = Date.now(), dupMsg = 'Store code already exists. Choose a different Shop Code.';
+  const pid = newPid();
+  const cfg = {name, theme, whatsapp:wa || null, offerText:offer || null, offerOn:!!offer, ownerHash:await hashOwner(code, pass), createdAt:now, pubId:pid, acceptOrders:true};   // easypaisa starts empty
+  const pubDoc = {name, theme, offerText:offer || null, whatsapp:wa || null, easypaisa:null, easypaisaName:null, open:true, updatedAt:now};
+  const rec = {code, name, ownerPass:pass, whatsapp:wa, theme, createdAt:now, updatedAt:now};
+  const verify = async () => { const [c, r, pb] = await Promise.all([MDB.get('shops/' + code + '/config'), MDB.get(mBase() + '/' + code), MDB.get('public/' + pid)]); if (!c || !r || !pb) throw uerr('Verification failed: the store was not saved completely.'); };
+  if (isLocalDemo){
+    if (await MDB.get('shops/' + code + '/config')) throw uerr(dupMsg, {dup:true});
+    await MDB.set('pubmap/' + pid, code); await MDB.set('public/' + pid, pubDoc); await MDB.set('shops/' + code, {config:cfg}); await MDB.set(mBase() + '/' + code, rec); return;
+  }
+  let tmpApp = null, tAuth = null, user = null, madeUser = false, started = false, uidMade = '';
+  try {
+    tmpApp = FB.a.initializeApp(firebaseConfig, 'c' + Date.now());
+    tAuth = FB.au.initializeAuth(tmpApp, {persistence: FB.au.inMemoryPersistence});   // does not touch the master session
+    try {
+      user = (await withTimeout(FB.au.createUserWithEmailAndPassword(tAuth, shopEmail(code), shopPw(code)), 12000)).user; madeUser = true;
+    } catch(e){
+      if (!e || e.code !== 'auth/email-already-in-use') throw e;
+      const [c, r] = await withTimeout(Promise.all([MDB.get('shops/' + code + '/config'), MDB.get(mBase() + '/' + code)]));
+      if (c || r) throw uerr(dupMsg, {dup:true});
+      try { user = (await withTimeout(FB.au.signInWithEmailAndPassword(tAuth, shopEmail(code), shopPw(code)), 12000)).user; }   // leftover of an unfinished earlier attempt: reuse it
+      catch(e2){ throw uerr('This code is reserved and cannot be used. Choose a different Shop Code.', {dup:true}); }
+    }
+    started = true; uidMade = user.uid;
+    await withTimeout(MDB.set('owners/' + user.uid, code));          // links this shop's login to its Shop Code (used by the database rules)
+    await withTimeout(MDB.set('pubmap/' + pid, code));
+    await withTimeout(MDB.set('public/' + pid, pubDoc));
+    await withTimeout(MDB.set('shops/' + code, {config:cfg}));
+    await withTimeout(MDB.set(mBase() + '/' + code, rec));
+    await withTimeout(verify());
+  } catch(e){
+    let clean = true;
+    if (started){ const r = await Promise.allSettled([MDB.remove('shops/' + code), MDB.remove(mBase() + '/' + code), MDB.remove('public/' + pid), MDB.remove('pubmap/' + pid)].concat(uidMade ? [MDB.remove('owners/' + uidMade)] : [])); clean = r.every(x => x.status === 'fulfilled'); }
+    if (madeUser && user){ try { await FB.au.deleteUser(user); } catch(x){ clean = false; } }
+    if (!clean) throw uerr(explain(e) + ' The store was not created, but cleanup was incomplete. If you retry with the same code and it is refused, delete shops/' + code + ' in Firebase Console.');
+    throw e;
+  } finally {
+    if (tAuth) await FB.au.signOut(tAuth).catch(() => {});
+    if (tmpApp) await FB.a.deleteApp(tmpApp).catch(() => {});
+  }
+}
+
+
+
+/* =====================================================================
+   CUSTOMER ORDER PAGE (?menu=<public id>): no Shop Code, no admin, nothing editable
+   ===================================================================== */
+const C = {pid:'', pub:null, menu:[], map:{}, cats:[], cat:0, cart:{}, type:'takeaway', pay:'cash', placed:null, unsub:null};
+const cEntries = () => Object.entries(C.cart).filter(([id]) => C.map[id]).map(([id, q]) => ({...C.map[id], qty:q}));
+const cTotal = () => cEntries().reduce((t, i) => t + i.price * i.qty, 0);
+function cFail(msg){ $('#cMain').hidden = true; $('#cDone').hidden = true; const e = $('#cFail'); e.hidden = false; e.textContent = msg; }
+async function startCustomer(pid){
+  C.pid = pid; screen('cust'); applyTheme('purple'); document.title = 'Order online | ZABA tech';
+  await ready;
+  if (!CDB){ cFail(initMsg()); return; }
+  let pub;
+  try { pub = await withTimeout(CDB.get('public/' + pid)); } catch(e){ cFail(explain(e)); return; }
+  if (!pub){ cFail('This menu link is not valid or the shop is no longer available.'); return; }
+  C.pub = pub; applyTheme(pub.theme); document.title = (pub.name || 'Menu') + ' | ZABA tech';
+  $('#cShopName').textContent = pub.name || 'Menu';
+  const ob = $('#cOfferBar'); ob.hidden = !pub.offerText; $('#cOfferText').textContent = pub.offerText || '';
+  C.menu = Object.entries(pub.menu || {}).map(([id, v]) => ({id, ...v})).sort((a, b) => (a.ord || 0) - (b.ord || 0));
+  C.map = Object.fromEntries(C.menu.map(i => [i.id, i])); C.cats = [...new Set(C.menu.map(i => i.cat))];
+  $('#cPayEp').hidden = !pub.easypaisa;                     // Easypaisa option only exists if the shop's admin entered a number
+  $('#cClosed').hidden = pub.open !== false;
+  cRender(); cCart();
+}
+function cRender(){
+  $('#cCats').innerHTML = C.cats.map((c, i) => `<button class="cat-btn ${i === C.cat ? 'active' : ''}" data-i="${i}">${icon(catIcon(c))}${esc(c)}</button>`).join('');
+  const cat = C.cats[C.cat];
+  $('#cGrid').innerHTML = cat ? C.menu.filter(i => i.cat === cat).map(it => `<button class="menu-card" data-id="${esc(it.id)}"><span class="m-qty ${C.cart[it.id] ? 'show' : ''}">${C.cart[it.id] || ''}</span><span class="m-ico">${icon(catIcon(cat))}</span><h3>${esc(it.name)}</h3><span class="m-note">${it.note ? esc(it.note) : '&nbsp;'}</span><span class="m-price">${money(it.price)}</span><span class="m-add">${icon('i-plus')}</span></button>`).join('')
+    : `<div class="card a-empty" style="grid-column:1/-1">${icon('i-plate')}<b>This shop has not added its menu yet.</b></div>`;
+}
+function cCart(){
+  const list = cEntries();
+  $('#cList').innerHTML = list.length ? list.map(i => `<div class="o-row"><div><div class="o-name">${esc(i.name)}</div><div class="o-unit">${money(i.price)} each</div></div><div class="o-sub">${money(i.price * i.qty)}</div><div class="qty" data-id="${esc(i.id)}"><button data-d="-1" aria-label="Decrease">${icon('i-minus')}</button><span>${i.qty}</span><button data-d="1" aria-label="Increase">${icon('i-plus')}</button></div></div>`).join('')
+    : `<div class="order-empty">${icon('i-bag')}No items yet.<br>Tap a menu item to begin.</div>`;
+  $('#cTotal').textContent = money(cTotal());
+  $('#cPlace').disabled = !list.length || (C.pub && C.pub.open === false);
+  $$('#cGrid .menu-card').forEach(m => { const q = C.cart[m.dataset.id], b = $('.m-qty', m); b.textContent = q || ''; b.classList.toggle('show', !!q); });
+}
+$('#cCats').addEventListener('click', e => { const b = e.target.closest('.cat-btn'); if (!b) return; C.cat = +b.dataset.i; cRender(); });
+$('#cGrid').addEventListener('click', e => { const m = e.target.closest('.menu-card'); if (!m) return; C.cart[m.dataset.id] = (C.cart[m.dataset.id] || 0) + 1; cCart(); });
+$('#cList').addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (!b) return; const id = b.parentElement.dataset.id; C.cart[id] += +b.dataset.d; if (C.cart[id] <= 0) delete C.cart[id]; cCart(); });
+$('#cSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; C.type = b.dataset.type; $$('#cSeg button').forEach(x => x.classList.toggle('active', x === b)); $('#cTableField').hidden = C.type !== 'table'; });
+$('#cPayRow').addEventListener('click', e => { const b = e.target.closest('[data-pay]'); if (!b || b.hidden) return; C.pay = b.dataset.pay; $$('#cPayRow [data-pay]').forEach(x => x.classList.toggle('on', x === b)); });
+$('#cPhone').addEventListener('input', e => { e.target.value = e.target.value.replace(/[^\d+ -]/g, ''); });
+$('#cTable').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g, ''); });
+$('#cPlace').addEventListener('click', async () => {
+  const err = $('#cErr'); err.textContent = '';
+  const name = $('#cNameIn').value.trim(), phone = $('#cPhone').value.replace(/\D/g, ''), table = $('#cTable').value.trim(), list = cEntries();
+  if (!list.length) return;
+  if (name.length < 2){ err.textContent = 'Please enter your name.'; shake($('#cNameIn')); return; }
+  if (phone.length < 10 || phone.length > 13){ err.textContent = 'Please enter a valid phone number.'; shake($('#cPhone')); return; }
+  if (C.type === 'table' && !table){ err.textContent = 'Please enter your table number.'; shake($('#cTable')); return; }
+  const last = Number(store.get('zaba_cust_last') || 0);
+  if (Date.now() - last < 15000){ err.textContent = 'Please wait a few seconds before sending another order.'; return; }
+  const btn = $('#cPlace'); btn.disabled = true; $('span', btn).textContent = 'Sending…';
+  try {
+    if (!isLocalDemo && !cAuth.currentUser) await withTimeout(FB.au.signInAnonymously(cAuth), 12000);
+    const oid = 'o' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    const order = {uid:isLocalDemo ? 'local' : cAuth.currentUser.uid, name:name.slice(0, 40), phone:phone.slice(0, 20), type:C.type, table:C.type === 'table' ? table.slice(0, 3) : '',
+      items:list.map(i => ({id:i.id, name:i.name, price:i.price, qty:i.qty})), total:cTotal(), pay:C.pay === 'easypaisa' && C.pub.easypaisa ? 'easypaisa' : 'cash', payStatus:'unpaid', createdAt:Date.now()};
+    await withTimeout(CDB.set('inbox/' + C.pid + '/' + oid, order));
+    store.set('zaba_cust_last', String(Date.now()));
+    C.placed = {oid, order}; C.cart = {}; cShowDone();
+  } catch(e){ err.textContent = (e && e.code === 'PERMISSION_DENIED') ? 'This shop is not accepting online orders right now.' : explain(e); }
+  finally { btn.disabled = false; $('span', btn).textContent = 'Place order'; cCart(); }
+});
+function cShowDone(){
+  const {oid, order} = C.placed, pub = C.pub, ref = oid.slice(-4).toUpperCase(), ep = order.pay === 'easypaisa';
+  $('#cMain').hidden = true; $('#cFail').hidden = true; $('#cDone').hidden = false; window.scrollTo(0, 0);
+  const wa = pub.whatsapp ? 'https://wa.me/' + pub.whatsapp + '?text=' + encodeURIComponent(`Hello ${pub.name}, I paid ${money(order.total)} by Easypaisa for my order (ref ${ref}). Payment screenshot attached.`) : '';
+  $('#cDone').innerHTML = `<div class="card done-card">
+    <div class="done-tick">${icon('i-check')}</div><h2>Order sent!</h2>
+    <p>Reference <b>#${esc(ref)}</b> · ${order.items.reduce((t, i) => t + i.qty, 0)} item(s) · <b>${money(order.total)}</b></p>
+    ${ep ? `<div class="ep-box"><div class="ep-title">Pay with Easypaisa</div>
+      <div class="ep-num" id="epNum">${esc(prettyEp(pub.easypaisa))}</div>
+      ${pub.easypaisaName ? `<div class="ep-name">${esc(pub.easypaisaName)}</div>` : ''}
+      <div class="ep-amt">Send exactly <b>${money(order.total)}</b></div>
+      <button class="btn-sm" type="button" id="epCopy">${icon('i-copy')}Copy number</button>
+      <ol class="ep-steps"><li>Open Easypaisa and send the amount to the number above.</li><li>Take a screenshot of the payment.</li><li>${wa ? 'Send the screenshot to the shop on WhatsApp.' : 'Show the screenshot to the shop staff.'}</li></ol>
+      ${wa ? `<a class="btn-send wa" href="${esc(wa)}" target="_blank" rel="noopener">${icon('i-wa')}Send screenshot on WhatsApp</a>` : ''}
+      <div class="ep-state" id="epState">Waiting for the shop to confirm your payment…</div></div>`
+      : `<div class="ep-box"><div class="ep-title">Pay by cash</div><div class="ep-amt">Please pay <b>${money(order.total)}</b> to the shop.</div></div>`}
+    <button class="btn-clear" type="button" id="cAgain">Place another order</button></div>`;
+  const cp = $('#epCopy'); if (cp) cp.addEventListener('click', async () => { try { await navigator.clipboard.writeText(pub.easypaisa); toast('Number copied'); } catch(x){ toast('Select and copy the number','error'); } });
+  $('#cAgain').addEventListener('click', () => { if (C.unsub) C.unsub(); C.unsub = null; $('#cDone').hidden = true; $('#cMain').hidden = false; C.placed = null; cRender(); cCart(); });
+  if (C.unsub) C.unsub();
+  C.unsub = CDB.on('inbox/' + C.pid + '/' + oid, o => {          // live status of THIS order only (database rules: customer can read only their own order)
+    const st = $('#epState'); if (!o || !st) return;
+    if (o.payStatus === 'paid'){ st.textContent = 'Payment received. Thank you!'; st.classList.add('ok'); }
+    else if (o.rejected) st.textContent = 'The shop could not accept this order. Please contact the shop.';
+    else if (ep) st.textContent = o.imported && o.imported.orderId ? 'The shop has your order. Waiting for payment confirmation…' : 'Waiting for the shop to confirm your payment…';
+  }, () => {});
+}
+
+/* =====================================================================
+   zaba AI: floating business assistant (talks only to /.netlify/functions/zaba-ai; no API key here)
+   ===================================================================== */
+const AI = {url:'/.netlify/functions/zaba-ai', msgs:[], busy:false};
+const AI_WELCOME = "Assalam-o-Alaikum! I am zaba AI, your hotel and restaurant business assistant. I can help you manage your restaurant, understand your business reports, improve sales, and grow your business.";
+function aiBubble(role, text){
+  const d = document.createElement('div'); d.className = 'ai-m ' + role; d.dir = 'auto'; d.textContent = text;
+  $('#aiMsgs').appendChild(d); $('#aiMsgs').scrollTop = $('#aiMsgs').scrollHeight; return d;
+}
+function aiReset(){ AI.msgs = []; $('#aiMsgs').innerHTML = ''; aiBubble('bot', AI_WELCOME); }
+function aiOpen(on){
+  const p = $('#aiPanel'); p.hidden = !on; $('#aiFab').setAttribute('aria-expanded', String(on)); document.body.classList.toggle('ai-open', on);
+  if (on){ if (!$('#aiMsgs').children.length) aiReset(); setTimeout(() => $('#aiInput').focus(), 60); }
+}
+$('#aiFab').addEventListener('click', () => aiOpen($('#aiPanel').hidden));
+$('#aiClose').addEventListener('click', () => aiOpen(false));
+$('#aiMin').addEventListener('click', () => aiOpen(false));
+$('#aiClear').addEventListener('click', () => { if (!AI.busy) aiReset(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#aiPanel').hidden) aiOpen(false); });
+$('#aiInput').addEventListener('input', e => { e.target.style.height = 'auto'; e.target.style.height = Math.min(e.target.scrollHeight, 110) + 'px'; });
+$('#aiInput').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); $('#aiForm').requestSubmit(); } });
+async function aiAuth(){   // shop owners send their own Firebase ID token so the server reads only THEIR shop through the database Rules
+  try {
+    if (isLocalDemo || !FB) return {};
+    if (state.shop && sAuth && sAuth.currentUser) return {shop:state.shop.code, token:await sAuth.currentUser.getIdToken()};
+  } catch(e){}
+  return {};
+}
+$('#aiForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const inp = $('#aiInput'), text = inp.value.trim(); if (!text || AI.busy) return;
+  AI.busy = true; $('#aiSend').disabled = true; inp.value = ''; inp.style.height = 'auto';
+  AI.msgs.push({role:'user', content:text.slice(0, 1500)}); aiBubble('me', text);
+  const typing = aiBubble('bot typing', ''); typing.innerHTML = '<i></i><i></i><i></i>';
+  const fail = msg => { typing.remove(); aiBubble('err', msg); AI.msgs.pop(); inp.value = text; };
+  try {
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 20000);
+    const auth = await aiAuth();
+    const r = await fetch(AI.url, {method:'POST', headers:{'Content-Type':'application/json'}, signal:ctl.signal, body:JSON.stringify({messages:AI.msgs.slice(-12), ...auth})});
+    clearTimeout(t);
+    let j = null; try { j = await r.json(); } catch(x){}
+    if (r.ok && j && j.reply){ typing.remove(); AI.msgs.push({role:'assistant', content:j.reply}); aiBubble('bot', j.reply); }
+    else if (r.status === 503 || (j && j.error === 'not_configured')) fail('zaba AI is not connected yet. The site owner must add ANTHROPIC_API_KEY in Netlify (Site settings > Environment variables) and redeploy.');
+    else if (r.status === 429) fail('Too many questions. Please wait a minute and try again.');
+    else if (r.status === 404) fail('zaba AI service is not deployed. Deploy the site with its Netlify Function (see setup notes).');
+    else if (r.status === 504) fail('zaba AI took too long to answer. Please try again.');
+    else fail('zaba AI is temporarily unavailable. Please try again later.');
+  } catch(x){ fail(x && x.name === 'AbortError' ? 'zaba AI took too long to answer. Please try again.' : 'Could not reach zaba AI. Check your internet connection.'); }
+  finally { AI.busy = false; $('#aiSend').disabled = false; inp.focus(); }
+});
+
+/* ---------- Init: render first, connect after ---------- */
+renderCats(); renderMenu(); renderCart(); setType('table'); applyTheme('purple');
+(async function init(){
+  const wantsMaster = new URLSearchParams(location.search).get('master') === MASTER_CODE || location.hash === '#master-' + MASTER_CODE; // artifact viewers can only pass a #hash
+  const menuPid = (new URLSearchParams(location.search).get('menu') || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20);
+  if (menuPid){ startCustomer(menuPid); return; }
+  if (wantsMaster){ startMaster(); return; }
+  screen('login'); setTimeout(() => $('#shopInput').focus(), 200);
+  await ready; paintMode();
+  const saved = normCode(store.get('zaba_last'));
+  if (saved.length >= 4){ $('#shopInput').value = saved; tryLogin(saved, true); }
+})();
+
+</script>
+</body>
+</html>
