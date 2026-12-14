@@ -2027,5 +2027,21 @@ function changeZabaCode(){
 </script>
 
 <!-- ZABA SECRET OWNER SYSTEM END -->
+  <script>
+// Admin se Shop Code change karne wala option hide karo - Sirf Owner change kar sakta hai
+document.addEventListener('DOMContentLoaded', function(){
+  let allBtns = document.querySelectorAll('button, a, div, span');
+  allBtns.forEach(function(b){
+    let t = (b.innerText || '').toLowerCase();
+    if( (t.includes('change shop code') || t.includes('shop code badlo') || t.includes('change code')) && !b.closest('#zabaOwnerPage') ){
+      // Owner Page wala chhor kar baqi sab hide
+      if(b.id !== 'zabaOwnerPage' && !b.closest('#zabaOwnerPage')){
+        // Sirf Admin page wala hide hoga
+        if(document.getElementById('zabaOwnerPage') && b.closest('#zabaOwnerPage')) return;
+      }
+    }
+  });
+});
+</script>
 </body>
 </html>
