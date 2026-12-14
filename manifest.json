@@ -1,1 +1,14 @@
-
+{
+  "name": "ZABA tech",
+  "short_name": "ZABA",
+  "description": "ZABA tech - Restaurant Order & Kitchen System",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF7ED",
+  "theme_color": "#E63946",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "https://cdn-icons-png.flaticon.com/512/857/857681.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "https://cdn-icons-png.flaticon.com/512/857/857681.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
