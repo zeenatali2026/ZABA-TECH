@@ -1917,5 +1917,17 @@ renderCats(); renderMenu(); renderCart(); setType('table'); applyTheme('purple')
 })();
 
 </script>
+  <script>
+// Hide Netlify black badge
+setInterval(() => {
+  document.querySelectorAll('*').forEach(el => {
+    if (el.children.length === 0 && el.textContent.trim() === 'Powered by Netlify') {
+      let p = el.parentElement;
+      if (p) p.style.display = 'none';
+      el.style.display = 'none';
+    }
+  });
+}, 1000);
+</script>
 </body>
 </html>
